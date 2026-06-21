@@ -1,0 +1,69 @@
+import { cities } from "@/data/cities";
+import { images } from "@/data/images";
+import { trips } from "@/data/trips";
+import type { City, CityPreview, GalleryImage, TripDay } from "@/lib/types";
+
+export function getCities(): City[] {
+  return cities;
+}
+
+export function getCityBySlug(slug: string): City | undefined {
+  return cities.find((city) => city.slug === slug);
+}
+
+export function getTripDays(citySlug: string): TripDay[] {
+  return trips
+    .filter((trip) => trip.citySlug === citySlug)
+    .sort((a, b) => a.day - b.day);
+}
+
+export function getImagesByCity(citySlug: string): GalleryImage[] {
+  return images.filter((image) => image.citySlug === citySlug);
+}
+
+export function getImagesByCityAndType(
+  citySlug: string,
+  type: GalleryImage["type"]
+): GalleryImage[] {
+  return images.filter(
+    (image) => image.citySlug === citySlug && image.type === type
+  );
+}
+
+export function getAllImages(): GalleryImage[] {
+  return images;
+}
+
+export function getCityPreview(citySlug: string): CityPreview | null {
+  const city = getCityBySlug(citySlug);
+  if (!city) return null;
+
+  const cityImages = getImagesByCity(citySlug);
+  const photos = cityImages.filter((img) => img.type === "photo").slice(0, 2);
+  const watercolor =
+    cityImages.find((img) => img.type === "watercolor") ?? null;
+
+  return { city, photos, watercolor };
+}
+
+export function getAllCityPreviews(): CityPreview[] {
+  return cities
+    .map((city) => getCityPreview(city.slug))
+    .filter((preview): preview is CityPreview => preview !== null);
+}
+
+export function getGalleryFilters(): {
+  cities: { slug: string; name: string }[];
+  years: number[];
+} {
+  const cityFilters = cities.map((city) => ({
+    slug: city.slug,
+    name: city.name,
+  }));
+
+  const years = [...new Set(images.map((img) => img.year))].sort(
+    (a, b) => b - a
+  );
+
+  return { cities: cityFilters, years };
+}
