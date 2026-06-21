@@ -7,7 +7,7 @@ import { fadeInUp, staggerContainer, staggerItem } from "@/lib/motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const socialLinks = [
-  { label: "Instagram", href: "https://instagram.com", handle: "@wanderandwash" },
+  { label: "Instagram", href: "https://instagram.com", handle: "@jjessycac" },
   { label: "Etsy", href: "https://etsy.com", handle: "Wander & Wash Shop" },
   { label: "Email", href: "mailto:hello@wanderandwash.com", handle: "hello@wanderandwash.com" },
 ];
@@ -44,7 +44,7 @@ export function AboutContent() {
             >
               <motion.div variants={staggerItem}>
                 <h3 className="heading-display text-2xl text-foreground md:text-3xl">
-                  Hello, I&apos;m the artist behind Wander & Wash
+                  Hello, I&apos;m the artist behind Cartivelle
                 </h3>
               </motion.div>
 
@@ -85,7 +85,7 @@ export function AboutContent() {
 
           <motion.div {...fadeInUp} className="mx-auto max-w-3xl space-y-6">
             <p className="prose-journal text-base">
-              Wander & Wash is my watercolor postcard brand — hand-painted originals
+              Cartivelle is my watercolor postcard brand — hand-painted originals
               and limited print runs inspired by cities around the world. Each
               postcard is painted on 300gsm cold-press paper using professional
               watercolor pigments, capturing the essence of a place in a format

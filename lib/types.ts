@@ -42,3 +42,27 @@ export interface CityPreview {
   photos: GalleryImage[];
   watercolor: GalleryImage | null;
 }
+
+export type ProductCategory = "sets" | "palettes" | "tools";
+
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  category: ProductCategory;
+  image: string;
+  tags: string[];
+  citySlug?: string;
+}
+
+export interface CartItem {
+  productId: string;
+  quantity: number;
+}
+
+export interface ResolvedCartLine {
+  product: Product;
+  quantity: number;
+  lineTotal: number;
+}

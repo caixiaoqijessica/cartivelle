@@ -7,9 +7,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ease } from "@/lib/motion";
 
+import { CartButton } from "@/components/shop/CartButton";
+
 const navLinks = [
   { href: "/", label: "Atlas" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/shop", label: "Shop" },
   { href: "/about", label: "About" },
 ];
 
@@ -48,22 +51,27 @@ export function Header() {
           href="/"
           className="heading-display text-xl tracking-tight text-foreground transition-opacity hover:opacity-70 md:text-2xl"
         >
-          Wander & Wash
+          Cartivelle
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
-          {navLinks.map((link) => (
-            <NavLink key={link.href} {...link} />
-          ))}
-        </nav>
+        <div className="hidden items-center gap-6 md:flex">
+          <nav className="flex items-center gap-8" aria-label="Main">
+            {navLinks.map((link) => (
+              <NavLink key={link.href} {...link} />
+            ))}
+          </nav>
+          <CartButton />
+        </div>
 
-        <button
-          type="button"
-          className="flex h-10 w-10 items-center justify-center md:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-        >
+        <div className="flex items-center gap-2 md:hidden">
+          <CartButton />
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
           <span className="relative h-3 w-5">
             <span
               className={cn(
@@ -85,6 +93,7 @@ export function Header() {
             />
           </span>
         </button>
+        </div>
       </div>
 
       <AnimatePresence>
