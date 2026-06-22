@@ -1,6 +1,18 @@
 import type { GalleryImage } from "@/lib/types";
+import { wroclawPhotos, WROCLAW_HERO_PUBLIC_ID } from "@/data/wroclaw-images";
+import { cloudinaryUrl } from "@/lib/cloudinary";
 
 const glasgowPhoto = "/Glasgow%20Kelvingrove%20Park/IMG_0747.png";
+
+const wroclawImages: GalleryImage[] = wroclawPhotos.map((item) => ({
+  id: item.id,
+  type: "photo" as const,
+  citySlug: "wroclaw",
+  year: 2024,
+  url: cloudinaryUrl(item.publicId, { width: 1200 }),
+  alt: item.alt,
+  aspectRatio: item.aspectRatio,
+}));
 
 function cityImages(
   slug: string,
@@ -61,7 +73,7 @@ export const images: GalleryImage[] = [
   ...cityImages("prague", 2024),
   ...cityImages("vienna", 2024),
   ...cityImages("krakow", 2024),
-  ...cityImages("wroclaw", 2024),
+  ...wroclawImages,
   ...cityImages("kyoto", 2024),
   ...cityImages("nara", 2024),
   ...cityImages("nagoya", 2024),

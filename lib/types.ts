@@ -10,13 +10,25 @@ export interface City {
   heroImage: string;
   journal: string;
   mapSpots: MapSpot[];
+  routeStops: RouteStop[];
 }
 
 export interface MapSpot {
   id: string;
   name: string;
-  x: number;
-  y: number;
+  lat: number;
+  lng: number;
+  order: number;
+}
+
+export interface RouteStop {
+  id: string;
+  order: number;
+  name: string;
+  lat: number;
+  lng: number;
+  note?: string;
+  imageUrl?: string;
 }
 
 export interface TripDay {

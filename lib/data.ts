@@ -1,14 +1,26 @@
 import { cities } from "@/data/cities";
+import { getMapSpotsForCity } from "@/data/city-map-spots";
 import { images } from "@/data/images";
 import { trips } from "@/data/trips";
+import { getRouteStops } from "@/lib/route-stops";
 import type { City, CityPreview, GalleryImage, TripDay } from "@/lib/types";
 
+function withCityExtras(city: Omit<City, "mapSpots" | "routeStops">): City {
+  return {
+    ...city,
+    mapSpots: getMapSpotsForCity(city.slug),
+    routeStops: getRouteStops(city.slug),
+  };
+}
+
 export function getCities(): City[] {
-  return cities;
+  return cities.map(withCityExtras);
 }
 
 export function getCityBySlug(slug: string): City | undefined {
-  return cities.find((city) => city.slug === slug);
+  const city = cities.find((c) => c.slug === slug);
+  if (!city) return undefined;
+  return withCityExtras(city);
 }
 
 export function getTripDays(citySlug: string): TripDay[] {

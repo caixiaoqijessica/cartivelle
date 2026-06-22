@@ -4,11 +4,9 @@ import {
   getCities,
   getCityBySlug,
   getImagesByCityAndType,
-  getTripDays,
 } from "@/lib/data";
 import { CityHero } from "@/components/city/CityHero";
-import { CityMap } from "@/components/city/CityMap";
-import { ItineraryTimeline } from "@/components/city/ItineraryTimeline";
+import { CityRouteSection } from "@/components/city/CityRouteSection";
 import { CityGallery } from "@/components/city/CityGallery";
 import { JournalSection } from "@/components/city/JournalSection";
 
@@ -49,15 +47,18 @@ export default async function CityPage({ params }: CityPageProps) {
     notFound();
   }
 
-  const tripDays = getTripDays(slug);
   const photos = getImagesByCityAndType(slug, "photo");
   const watercolors = getImagesByCityAndType(slug, "watercolor");
 
   return (
     <>
       <CityHero city={city} />
-      <CityMap cityName={city.name} spots={city.mapSpots} />
-      <ItineraryTimeline days={tripDays} />
+      <CityRouteSection
+        cityName={city.name}
+        centerLat={city.lat}
+        centerLng={city.lng}
+        stops={city.routeStops}
+      />
       <CityGallery photos={photos} watercolors={watercolors} />
       <JournalSection journal={city.journal} cityName={city.name} />
     </>
