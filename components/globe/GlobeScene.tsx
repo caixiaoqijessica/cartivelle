@@ -20,6 +20,20 @@ const PIN_DROP_STAGGER = 0.035;
 const FLY_DURATION = 1.05;
 const FLY_DISTANCE = 1.75;
 
+/**
+ * The painted world map, as WebP (the 8192px PNG it came from was 48 MB).
+ * Phones and small GPUs get the 4K copy: it looks the same at their size and
+ * an 8K texture takes ~170 MB of GPU memory once decoded.
+ */
+function pickEarthMap(maxTextureSize: number): string {
+  const largeScreen =
+    typeof window !== "undefined" &&
+    Math.min(window.screen.width, window.screen.height) >= 700;
+  return maxTextureSize >= 8192 && largeScreen
+    ? "/world-map-8k.webp"
+    : "/world-map-4k.webp";
+}
+
 interface FlyState {
   from: THREE.Quaternion;
   to: THREE.Quaternion;
@@ -53,8 +67,9 @@ export function GlobeScene({
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const camera = useThree((s) => s.camera);
   const clock = useThree((s) => s.clock);
+  const maxTextureSize = useThree((s) => s.gl.capabilities.maxTextureSize);
   const radius = 1;
-  const earthMap = useTexture("/world-map.png");
+  const earthMap = useTexture(pickEarthMap(maxTextureSize));
 
   useEffect(() => {
     earthMap.colorSpace = THREE.SRGBColorSpace;
