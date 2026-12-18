@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import type { City } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
+import { PaperCard } from "@/components/ui/PaperCard";
 
 interface CityHeroProps {
   city: City;
@@ -40,15 +41,15 @@ export function CityHero({ city }: CityHeroProps) {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="container-narrow pb-12 md:pb-16"
         >
-          <p className="text-sm tracking-widest text-muted uppercase">
-            {city.country}
-          </p>
-          <h1 className="heading-display mt-2 text-5xl text-foreground md:text-7xl lg:text-8xl">
-            {city.name}
-          </h1>
-          <p className="mt-4 text-sm text-muted">
-            Visited {formatDate(city.visitedDate)}
-          </p>
+          <PaperCard tape rotate={-1} className="inline-block max-w-full">
+            <p className="label-mono text-muted">{city.country}</p>
+            <h1 className="heading-display mt-1 text-5xl text-foreground md:text-6xl lg:text-7xl">
+              {city.name}
+            </h1>
+            <p className="font-hand mt-2 text-xl text-accent-deep">
+              visited {formatDate(city.visitedDate)}
+            </p>
+          </PaperCard>
         </motion.div>
       </div>
     </section>

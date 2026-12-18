@@ -1,33 +1,40 @@
 import Link from "next/link";
+import { StampIcon } from "@/components/ui/StampIcons";
+
+const links = [
+  { href: "/gallery", label: "Gallery" },
+  { href: "/shop", label: "Shop" },
+  { href: "/about", label: "About" },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="container-narrow flex flex-col items-center justify-between gap-4 py-10 md:flex-row">
-        <p className="text-sm text-muted">
-          &copy; {new Date().getFullYear()} Cartivelle. All artwork and
-          photography original.
-        </p>
-        <div className="flex gap-6 text-sm">
-          <Link
-            href="/gallery"
-            className="text-muted transition-colors hover:text-accent"
-          >
-            Gallery
-          </Link>
-          <Link
-            href="/shop"
-            className="text-muted transition-colors hover:text-accent"
-          >
-            Shop
-          </Link>
-          <Link
-            href="/about"
-            className="text-muted transition-colors hover:text-accent"
-          >
-            About
-          </Link>
+    <footer className="bg-ink text-chalk">
+      <div className="container-narrow flex flex-col items-center gap-8 pt-12 pb-10 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col items-center gap-3 md:items-start">
+          <p className="font-hand flex items-center gap-2 text-3xl">
+            <span className="h-8 w-8 -rotate-12 text-accent">
+              <StampIcon name="plane" />
+            </span>
+            wish you were here
+          </p>
+          <p className="label-mono text-chalk-muted">
+            &copy; {new Date().getFullYear()} Cartivelle &middot; All artwork and
+            photography original
+          </p>
         </div>
+
+        <nav aria-label="Footer" className="flex gap-8">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="font-hand text-xl text-chalk-muted transition-colors hover:text-accent-light"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </footer>
   );
