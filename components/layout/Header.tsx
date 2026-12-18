@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { ease } from "@/lib/motion";
 import { StampIcon } from "@/components/ui/StampIcons";
 import { WavyUnderline } from "@/components/ui/WavyUnderline";
+import { ScrollProgressPlane } from "@/components/motion/ScrollProgressPlane";
 
 import { CartButton } from "@/components/shop/CartButton";
 
@@ -105,6 +106,8 @@ export function Header() {
           </button>
         </div>
       </div>
+
+      <ScrollProgressPlane />
 
       <AnimatePresence>
         {menuOpen && (

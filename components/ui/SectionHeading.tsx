@@ -6,6 +6,8 @@ interface SectionHeadingProps {
   subtitle?: string;
   className?: string;
   align?: "left" | "center";
+  /** `ink` for headings on the dark chapter. */
+  tone?: "paper" | "ink";
 }
 
 export function SectionHeading({
@@ -13,6 +15,7 @@ export function SectionHeading({
   subtitle,
   className,
   align = "left",
+  tone = "paper",
 }: SectionHeadingProps) {
   return (
     <div
@@ -23,13 +26,19 @@ export function SectionHeading({
       )}
     >
       {subtitle && (
-        <p className="font-hand mb-1 -rotate-1 text-xl text-accent-deep md:text-2xl">
+        <p
+          className={cn(
+            "font-hand mb-1 -rotate-1 text-xl md:text-2xl",
+            tone === "ink" ? "text-accent-light" : "text-accent-deep"
+          )}
+        >
           {subtitle}
         </p>
       )}
       <h2
         className={cn(
-          "heading-display inline-block text-3xl text-foreground md:text-4xl lg:text-5xl"
+          "heading-display inline-block text-3xl md:text-4xl lg:text-5xl",
+          tone === "ink" ? "text-chalk" : "text-foreground"
         )}
       >
         {title}

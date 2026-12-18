@@ -1,12 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Suspense } from "react";
-import { motion } from "framer-motion";
+import { Suspense, useCallback, useState } from "react";
 import type { CityPreview } from "@/lib/types";
 import { GlobeSkeleton } from "@/components/ui/Skeleton";
 import { GlobeFallback } from "@/components/globe/GlobeFallback";
-import { PaperCard } from "@/components/ui/PaperCard";
+import { WelcomeIntro } from "@/components/home/WelcomeIntro";
 
 const GlobeCanvas = dynamic(
   () =>
@@ -21,36 +20,23 @@ interface HomeGlobeProps {
   previews: CityPreview[];
 }
 
+/** The home page is just the globe: welcome intro first, then explore. */
 export function HomeGlobe({ previews }: HomeGlobeProps) {
+  const [started, setStarted] = useState(false);
+  const start = useCallback(() => setStarted(true), []);
+
   return (
-    <section className="relative min-h-[calc(100dvh-4rem)] pt-16">
-      <div className="absolute inset-0 top-16">
+    <section className="relative h-dvh min-h-[560px] pt-16">
+      <h1 className="sr-only">Jessica&rsquo;s digital atlas</h1>
+
+      {/* data-lenis-prevent: the wheel zooms the globe instead of scrolling the page */}
+      <div className="absolute inset-0 top-16" data-lenis-prevent>
         <Suspense fallback={<GlobeSkeleton />}>
-          <GlobeCanvas previews={previews} />
+          <GlobeCanvas previews={previews} started={started} />
         </Suspense>
       </div>
 
-      <div className="pointer-events-none relative z-10 flex min-h-[calc(100dvh-4rem)] flex-col justify-end pb-12 md:pb-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="container-narrow"
-        >
-          <PaperCard tape rotate={-1.5} className="max-w-xl">
-            <p className="font-hand -rotate-1 text-xl text-accent-deep md:text-2xl">
-              hello, traveller &mdash;
-            </p>
-            <h1 className="heading-display mt-1 text-4xl text-foreground md:text-5xl">
-              A Digital Atlas of Painted Journeys
-            </h1>
-            <p className="mt-4 max-w-md text-sm tracking-wide text-muted md:text-base">
-              Click a marker to explore watercolor postcards and travel
-              photography from cities around the world.
-            </p>
-          </PaperCard>
-        </motion.div>
-      </div>
+      <WelcomeIntro onDone={start} />
 
       {/* Hidden fallback for no-JS */}
       <noscript>

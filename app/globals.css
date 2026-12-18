@@ -88,17 +88,6 @@ body {
   @apply font-light tracking-tight;
 }
 
-/* hand-lettered text: nav, kickers, notes, captions */
-.font-hand {
-  font-family: var(--font-gochi), "Bradley Hand", cursive;
-}
-
-/* small mono labels: dates, coordinates, stamp captions */
-.label-mono {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  @apply text-[0.7rem] tracking-[0.14em] uppercase;
-}
-
 .prose-journal {
   @apply text-lg leading-relaxed text-muted md:text-xl md:leading-loose;
 }
@@ -109,35 +98,54 @@ body {
 
 /* ---------- paper sheet (main content) ---------- */
 
-/* Faint graph-paper grid, like the notebook pages in the reference. */
-.paper-grid {
-  background-color: var(--color-background);
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--color-accent) 9%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--color-accent) 9%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 32px 32px;
-}
-
-/* Soft paper grain so the cream doesn't read as a flat fill. */
-.paper-grain {
-  position: relative;
-}
-.paper-grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.35;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+/* Design-system helpers live in a layer so Tailwind utilities (e.g. `fixed`, `text-xs`) can override them. */
+@layer components {
+/* hand-lettered text: nav, kickers, notes, captions */
+  .font-hand {
+    font-family: var(--font-gochi), "Bradley Hand", cursive;
+  }
+  
+  /* elegant pen script: welcome line and signatures only */
+  .font-script {
+    font-family: var(--font-parisienne), "Snell Roundhand", cursive;
+  }
+  
+  /* small mono labels: dates, coordinates, stamp captions */
+  .label-mono {
+    font-family: var(--font-dm-mono), ui-monospace, monospace;
+    @apply text-[0.7rem] tracking-[0.14em] uppercase;
+  }
+  
+  /* Faint graph-paper grid, like the notebook pages in the reference. */
+  .paper-grid {
+    background-color: var(--color-background);
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-accent) 9%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-accent) 9%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 32px 32px;
+  }
+  
+  /* Soft paper grain so the cream doesn't read as a flat fill. */
+  .paper-grain {
+    position: relative;
+  }
+  .paper-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
 }
 
 /* ---------- torn paper ---------- */
@@ -180,6 +188,11 @@ body {
   );
 }
 
+/* Torn left and right edges: the sheet that sweeps across in the city transition. */
+.torn-sides {
+  clip-path: polygon(8px 0%, 9px 4.17%, 8px 8.33%, 3px 12.5%, 12px 16.67%, 3px 20.83%, 2px 25%, 6px 29.17%, 3px 33.33%, 0px 37.5%, 9px 41.67%, 8px 45.83%, 8px 50%, 9px 54.17%, 8px 58.33%, 3px 62.5%, 12px 66.67%, 3px 70.83%, 5px 75%, 12px 79.17%, 3px 83.33%, 2px 87.5%, 12px 91.67%, 3px 95.83%, 0px 100%, 100% 100%, calc(100% - 2px) 95.83%, calc(100% - 3px) 91.67%, calc(100% - 3px) 87.5%, 100% 83.33%, calc(100% - 9px) 79.17%, calc(100% - 12px) 75%, calc(100% - 2px) 70.83%, calc(100% - 8px) 66.67%, 100% 62.5%, calc(100% - 12px) 58.33%, calc(100% - 9px) 54.17%, calc(100% - 5px) 50%, 100% 45.83%, calc(100% - 9px) 41.67%, 100% 37.5%, 100% 33.33%, calc(100% - 8px) 29.17%, 100% 25%, calc(100% - 6px) 20.83%, calc(100% - 8px) 16.67%, calc(100% - 6px) 12.5%, calc(100% - 6px) 8.33%, calc(100% - 8px) 4.17%, calc(100% - 8px) 0%);
+}
+
 .paper-shadow {
   filter: drop-shadow(0 6px 10px rgba(30, 20, 10, 0.22))
     drop-shadow(0 1px 1px rgba(30, 20, 10, 0.2));
@@ -206,11 +219,105 @@ body {
   }
 }
 
+/* ---------- city story ---------- */
+
+/* Hollow lettering for the giant marquee rows. */
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--color-accent-deep);
+}
+
+/* Ruled notebook page for the journal. */
+.ruled-page {
+  background-color: var(--color-note);
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 2.75rem,
+      color-mix(in srgb, #c0473a 45%, transparent) 2.75rem,
+      color-mix(in srgb, #c0473a 45%, transparent) calc(2.75rem + 1px),
+      transparent calc(2.75rem + 1px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(2rem - 1px),
+      color-mix(in srgb, #6d8fb3 28%, transparent) calc(2rem - 1px),
+      color-mix(in srgb, #6d8fb3 28%, transparent) 2rem
+    );
+}
+
+/* Route map stop pins (Leaflet divIcons). */
+@keyframes stop-pop {
+  0% {
+    transform: scale(0.2);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.route-stop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font: 600 12px/1 var(--font-inter), system-ui, sans-serif;
+  transition: transform 0.2s;
+}
+.route-stop[data-state="ahead"] {
+  background: var(--color-note);
+  border: 1.5px dashed var(--color-accent);
+  color: var(--color-accent);
+  opacity: 0.75;
+  transform: scale(0.8);
+}
+.route-stop[data-state="reached"],
+.route-stop[data-state="active"] {
+  background: var(--color-accent);
+  border: 2px solid #fafaf8;
+  color: #fafaf8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  animation: stop-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.route-stop[data-state="active"] {
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-stop {
+    animation: none !important;
+  }
+}
+
+/* ---------- welcome intro ---------- */
+
+/* Set before paint by the inline script in app/layout.tsx. */
+html[data-welcome-seen] .welcome-intro {
+  display: none;
+}
+
 /* ---------- maps ---------- */
 
 .leaflet-container {
   font-family: var(--font-inter), system-ui, sans-serif;
   z-index: 0;
+  /* shows while tiles load, instead of Leaflet's grey */
+  background: var(--color-note);
+}
+
+/* Age the (colourful) OpenStreetMap tiles into a faded sepia print to match the paper. */
+.leaflet-tile-pane {
+  filter: grayscale(1) sepia(0.28) contrast(0.72) brightness(1.13);
+}
+
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--color-note) 85%, transparent) !important;
 }
 
 .leaflet-popup-content-wrapper {

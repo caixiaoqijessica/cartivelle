@@ -4,8 +4,10 @@ import {
   DM_Mono,
   Gochi_Hand,
   Inter,
+  Parisienne,
 } from "next/font/google";
 import { CartShell } from "@/components/layout/CartShell";
+import { WELCOME_SEEN_KEY } from "@/lib/welcome";
 import "./globals.css";
 
 const inter = Inter({
@@ -37,6 +39,17 @@ const dmMono = DM_Mono({
   display: "swap",
 });
 
+// Elegant pen script, used sparingly: the welcome line and signatures.
+const parisienne = Parisienne({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-parisienne",
+  display: "swap",
+});
+
+// Runs before paint so a reload in the same session never flashes the intro.
+const welcomeSeenScript = `try{if(sessionStorage.getItem("${WELCOME_SEEN_KEY}"))document.documentElement.dataset.welcomeSeen="1"}catch(e){}`;
+
 export const metadata: Metadata = {
   title: {
     default: "Cartivelle — Travel Art Portfolio",
@@ -58,9 +71,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: welcomeSeenScript }} />
+      </head>
       <body
-        className={`${inter.variable} ${cormorant.variable} ${gochi.variable} ${dmMono.variable} min-h-dvh antialiased`}
+        className={`${inter.variable} ${cormorant.variable} ${gochi.variable} ${dmMono.variable} ${parisienne.variable} min-h-dvh antialiased`}
       >
         <CartShell>{children}</CartShell>
       </body>
