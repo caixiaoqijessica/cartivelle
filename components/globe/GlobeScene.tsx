@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { OrbitControls, useTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
@@ -9,6 +9,7 @@ import type { CityPreview } from "@/lib/types";
 import { latLngToVector3 } from "@/lib/geo";
 import { easeInOutCubic, easeOutBack, easeOutCubic } from "@/lib/easing";
 import { GlobeMarker, type MarkerHoverState } from "./GlobeMarker";
+import { GLOBE_CAMERA_DISTANCE, type GlobeView } from "./globe-view";
 
 const SPIN_SPEED = 0.08;
 /** Globe grows and spins in over this many seconds once the welcome is gone. */
@@ -47,9 +48,15 @@ interface GlobeSceneProps {
   previews: CityPreview[];
   /** False while the welcome intro is up; the globe waits off-stage. */
   started: boolean;
-  onMarkerHover?: (state: MarkerHoverState | null) => void;
+  onMarkerHover?: (state: MarkerHoverState | null, immediate?: boolean) => void;
   /** The globe has finished flying to a clicked pin. */
   onArrive: (preview: CityPreview) => void;
+  /** Filled in every frame with how the globe is turned, for the page around it. */
+  view?: GlobeView;
+  /** While true the idle spin pauses (a pin's card is open). */
+  holdRef?: React.RefObject<boolean>;
+  /** Filled in with "fly to this city", for the pin's card to call. */
+  selectRef?: React.RefObject<((preview: CityPreview) => void) | null>;
 }
 
 export function GlobeScene({
@@ -57,6 +64,9 @@ export function GlobeScene({
   started,
   onMarkerHover,
   onArrive,
+  view,
+  holdRef,
+  selectRef,
 }: GlobeSceneProps) {
   const groupRef = useRef<THREE.Group>(null);
   const controlsRef = useRef<OrbitControlsImpl>(null);
@@ -70,6 +80,8 @@ export function GlobeScene({
   const maxTextureSize = useThree((s) => s.gl.capabilities.maxTextureSize);
   const radius = 1;
   const earthMap = useTexture(pickEarthMap(maxTextureSize));
+  const cameraLocal = useMemo(() => new THREE.Vector3(), []);
+  const lastLongitudeRef = useRef<number | null>(null);
 
   useEffect(() => {
     earthMap.colorSpace = THREE.SRGBColorSpace;
@@ -87,9 +99,9 @@ export function GlobeScene({
     return () => clearTimeout(t);
   }, [selectedSlug]);
 
-  const handleMarkerHover = (state: MarkerHoverState | null) => {
+  const handleMarkerHover = (state: MarkerHoverState | null, immediate?: boolean) => {
     markerHoveredRef.current = state !== null;
-    onMarkerHover?.(state);
+    onMarkerHover?.(state, immediate);
   };
 
   const handleSelect = (preview: CityPreview) => {
@@ -113,10 +125,15 @@ export function GlobeScene({
     };
     if (controlsRef.current) controlsRef.current.enabled = false;
     markerHoveredRef.current = false;
-    onMarkerHover?.(null);
+    onMarkerHover?.(null, true);
     document.body.style.cursor = "auto";
     setSelectedSlug(preview.city.slug);
   };
+
+  // Let the pin's card (HTML outside the canvas) start the same fly-to.
+  useEffect(() => {
+    if (selectRef) selectRef.current = handleSelect;
+  });
 
   useFrame((state, delta) => {
     const group = groupRef.current;
@@ -148,11 +165,35 @@ export function GlobeScene({
       return;
     }
 
-    if (!markerHoveredRef.current) {
+    if (!markerHoveredRef.current && !holdRef?.current) {
       // Extra spin at the start of the intro that eases away to the idle drift.
       const introSpin = since < 0 ? 0 : (1 - easeOutCubic(intro)) * 2.6;
       group.rotation.y += delta * (SPIN_SPEED + introSpin);
     }
+  });
+
+  // Share the view with the page: the longitude facing the camera (from the
+  // spin, a drag and the fly-to alike), the camera height and the zoom.
+  useFrame(() => {
+    const group = groupRef.current;
+    if (!view || !group) return;
+    group.updateMatrixWorld();
+    group.worldToLocal(cameraLocal.copy(camera.position));
+    const longitude = Math.atan2(cameraLocal.x, cameraLocal.z);
+    const last = lastLongitudeRef.current ?? longitude;
+    const step =
+      ((((longitude - last + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) %
+        (2 * Math.PI)) -
+      Math.PI;
+    lastLongitudeRef.current = longitude;
+    if (step !== 0) view.turn.set(view.turn.get() - step);
+
+    const distance = camera.position.length();
+    view.tilt.set(Math.acos(camera.position.y / distance) - Math.PI / 2);
+    view.zoom.set(
+      Math.tan(Math.asin(radius / distance)) /
+        Math.tan(Math.asin(radius / GLOBE_CAMERA_DISTANCE))
+    );
   });
 
   return (

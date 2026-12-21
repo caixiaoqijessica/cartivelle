@@ -8,9 +8,19 @@ export interface City {
   lng: number;
   visitedDate: string;
   heroImage: string;
+  /** Who took the hero photo, when it isn't Jessica's own. */
+  heroCredit?: PhotoCredit;
   journal: string;
   mapSpots: MapSpot[];
   routeStops: RouteStop[];
+}
+
+export interface PhotoCredit {
+  author: string;
+  /** Short licence name, e.g. "CC BY-SA 4.0". */
+  license: string;
+  /** The photo's page on Wikimedia Commons (credits and licence details). */
+  source: string;
 }
 
 export interface MapSpot {

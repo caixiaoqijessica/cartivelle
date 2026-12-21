@@ -35,7 +35,8 @@ interface GlobeMarkerProps {
   selected: boolean;
   /** Another pin is selected: stay quiet. */
   dimmed: boolean;
-  onMarkerHover?: (state: MarkerHoverState | null) => void;
+  /** `null` when the pointer leaves the pin; `immediate` hides the card at once. */
+  onMarkerHover?: (state: MarkerHoverState | null, immediate?: boolean) => void;
   onSelect: (preview: CityPreview) => void;
 }
 

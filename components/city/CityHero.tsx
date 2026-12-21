@@ -102,11 +102,25 @@ export function CityHero({ city }: CityHeroProps) {
         </motion.div>
       </div>
 
+      {city.heroCredit && (
+        <p className="label-mono absolute right-3 bottom-2 z-10 max-w-[calc(100%-1.5rem)] truncate text-[0.6rem] tracking-[0.08em] text-muted normal-case md:right-6">
+          <a
+            href={city.heroCredit.source}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-accent-deep"
+          >
+            Photo: {city.heroCredit.author} &middot; {city.heroCredit.license}{" "}
+            &middot; Wikimedia Commons
+          </a>
+        </p>
+      )}
+
       {/* hand-lettered scroll hint, gone after the first bit of scrolling */}
       <motion.div
         aria-hidden
         style={{ opacity: hintOpacity }}
-        className="absolute right-6 bottom-8 hidden flex-col items-center gap-1 text-accent-deep md:flex"
+        className="absolute right-6 bottom-10 hidden flex-col items-center gap-1 text-accent-deep md:flex"
       >
         <motion.div
           initial={reduce ? false : { opacity: 0 }}

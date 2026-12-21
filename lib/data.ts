@@ -1,4 +1,5 @@
 import { cities } from "@/data/cities";
+import { heroCredits } from "@/data/hero-credits";
 import { getMapSpotsForCity } from "@/data/city-map-spots";
 import { images } from "@/data/images";
 import { trips } from "@/data/trips";
@@ -8,6 +9,7 @@ import type { City, CityPreview, GalleryImage, TripDay } from "@/lib/types";
 function withCityExtras(city: Omit<City, "mapSpots" | "routeStops">): City {
   return {
     ...city,
+    heroCredit: heroCredits[city.slug],
     mapSpots: getMapSpotsForCity(city.slug),
     routeStops: getRouteStops(city.slug),
   };
