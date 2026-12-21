@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AboutContent } from "@/components/about/AboutContent";
+import { getCities } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About",
@@ -8,5 +9,12 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutContent />;
+  // Every city becomes a stamp in the passport.
+  const entries = getCities().map((city) => ({
+    slug: city.slug,
+    city: city.name,
+    country: city.country,
+    visited: city.visitedDate,
+  }));
+  return <AboutContent entries={entries} />;
 }

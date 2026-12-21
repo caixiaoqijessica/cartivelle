@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  DM_Mono,
+  Gochi_Hand,
+  Inter,
+  Parisienne,
+} from "next/font/google";
 import { CartShell } from "@/components/layout/CartShell";
+import { WELCOME_SEEN_KEY } from "@/lib/welcome";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,6 +22,33 @@ const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   display: "swap",
 });
+
+// Hand-lettered accents (nav, kickers, notes), like handwritten labels in a notebook.
+const gochi = Gochi_Hand({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-gochi",
+  display: "swap",
+});
+
+// Small mono labels (dates, coordinates, stamp captions).
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
+  display: "swap",
+});
+
+// Elegant pen script, used sparingly: the welcome line and signatures.
+const parisienne = Parisienne({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-parisienne",
+  display: "swap",
+});
+
+// Runs before paint so a reload in the same session never flashes the intro.
+const welcomeSeenScript = `try{if(sessionStorage.getItem("${WELCOME_SEEN_KEY}"))document.documentElement.dataset.welcomeSeen="1"}catch(e){}`;
 
 export const metadata: Metadata = {
   title: {
@@ -37,9 +71,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: welcomeSeenScript }} />
+      </head>
       <body
-        className={`${inter.variable} ${cormorant.variable} min-h-dvh antialiased`}
+        className={`${inter.variable} ${cormorant.variable} ${gochi.variable} ${dmMono.variable} ${parisienne.variable} min-h-dvh antialiased`}
       >
         <CartShell>{children}</CartShell>
       </body>

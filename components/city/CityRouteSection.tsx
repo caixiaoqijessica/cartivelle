@@ -1,15 +1,41 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  type MotionValue,
+} from "framer-motion";
 import "leaflet/dist/leaflet.css";
-import type { LatLngExpression, Map as LeafletMap } from "leaflet";
+import type {
+  DivIcon,
+  LatLngExpression,
+  LatLngTuple,
+  Map as LeafletMap,
+  Marker as LeafletMarker,
+  Polyline as LeafletPolyline,
+} from "leaflet";
 import type { RouteStop } from "@/lib/types";
-import { fadeInUp } from "@/lib/motion";
+import { ease } from "@/lib/motion";
+import { routeLengthKm } from "@/lib/story";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/motion/Reveal";
 import { RouteSpotPreview } from "@/components/city/RouteSpotPreview";
 import { cn } from "@/lib/utils";
+import { MAP_TILES } from "@/lib/map-tiles";
 
 interface CityRouteSectionProps {
   cityName: string;
@@ -19,6 +45,41 @@ interface CityRouteSectionProps {
 }
 
 const ACCENT = "#c17f59";
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
+type StopState = "ahead" | "reached" | "active";
+
+// Small paper plane that rides the head of the route line.
+const PLANE_HTML = `<span class="route-plane" style="display:block;width:30px;height:20px;transform-origin:50% 50%;transition:opacity .2s"><svg viewBox="0 0 64 40" width="30" height="20" fill="none" stroke-linejoin="round"><path d="M62 20 4 4l18 16Z" fill="#f6efe0" stroke="#2b2724" stroke-width="2"/><path d="M62 20H22l-6 16Z" fill="#dccdb0" stroke="#2b2724" stroke-width="2"/><path d="M62 20H22" stroke="${ACCENT}" stroke-width="2.4"/></svg></span>`;
+
+function subscribeDesktop(onChange: () => void) {
+  const mq = window.matchMedia(DESKTOP_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+function useIsDesktop() {
+  return useSyncExternalStore(
+    subscribeDesktop,
+    () => window.matchMedia(DESKTOP_QUERY).matches,
+    () => false
+  );
+}
+
+/** The route drawn up to `p` (in stops: 1.5 = halfway from stop 2 to stop 3). */
+function partialRoute(stops: RouteStop[], p: number): LatLngTuple[] {
+  if (stops.length === 0) return [];
+  const clamped = Math.max(0, Math.min(stops.length - 1, p));
+  const i = Math.floor(clamped);
+  const f = clamped - i;
+  const pts: LatLngTuple[] = stops.slice(0, i + 1).map((s) => [s.lat, s.lng]);
+  if (i < stops.length - 1 && f > 0) {
+    const a = stops[i];
+    const b = stops[i + 1];
+    pts.push([a.lat + (b.lat - a.lat) * f, a.lng + (b.lng - a.lng) * f]);
+  }
+  return pts;
+}
 
 function MapRefBridge({
   onMapReady,
@@ -53,24 +114,34 @@ function RouteMap({
   centerLat,
   centerLng,
   stops,
+  progress,
+  reachedIndex,
   activeStopId,
   onStopHover,
   onStopLeave,
   onMapReady,
+  className,
 }: {
   cityName: string;
   centerLat: number;
   centerLng: number;
+  /** Already sorted by order. */
   stops: RouteStop[];
+  progress: MotionValue<number>;
+  reachedIndex: number;
   activeStopId: string | null;
   onStopHover: (stop: RouteStop) => void;
   onStopLeave: () => void;
   onMapReady: (map: LeafletMap) => void;
+  className?: string;
 }) {
   const [leaflet, setLeaflet] = useState<typeof import("leaflet") | null>(null);
   const [reactLeaflet, setReactLeaflet] = useState<
     typeof import("react-leaflet") | null
   >(null);
+  const mapRef = useRef<LeafletMap | null>(null);
+  const lineRef = useRef<LeafletPolyline | null>(null);
+  const planeRef = useRef<LeafletMarker | null>(null);
 
   useEffect(() => {
     void Promise.all([import("leaflet"), import("react-leaflet")]).then(
@@ -81,41 +152,96 @@ function RouteMap({
     );
   }, []);
 
-  const sortedStops = useMemo(
-    () => [...stops].sort((a, b) => a.order - b.order),
+  const bounds = useMemo(() => {
+    if (!leaflet || stops.length === 0) return null;
+    const latLngs = stops.map((stop) => [stop.lat, stop.lng] as LatLngExpression);
+    return leaflet.latLngBounds(latLngs).pad(0.2);
+  }, [leaflet, stops]);
+
+  const fullPath = useMemo(
+    () => stops.map((stop) => [stop.lat, stop.lng] as LatLngTuple),
     [stops]
   );
 
-  const bounds = useMemo(() => {
-    if (!leaflet || sortedStops.length === 0) return null;
-    const latLngs = sortedStops.map(
-      (stop) => [stop.lat, stop.lng] as LatLngExpression
-    );
-    return leaflet.latLngBounds(latLngs).pad(0.2);
-  }, [leaflet, sortedStops]);
-
-  const routePath = useMemo(
-    () => sortedStops.map((stop) => [stop.lat, stop.lng] as LatLngExpression),
-    [sortedStops]
+  // One icon object per (stop, state) so markers only re-render when their state changes.
+  const iconCache = useMemo(() => new Map<string, DivIcon>(), []);
+  const iconFor = useCallback(
+    (order: number, state: StopState) => {
+      if (!leaflet) return undefined;
+      const key = `${order}:${state}`;
+      let icon = iconCache.get(key);
+      if (!icon) {
+        icon = leaflet.divIcon({
+          className: "",
+          html: `<span class="route-stop" data-state="${state}">${order}</span>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+        });
+        iconCache.set(key, icon);
+      }
+      return icon;
+    },
+    [leaflet, iconCache]
   );
 
-  const makeIcon = useCallback(
-    (order: number, isActive: boolean) => {
-      if (!leaflet) return undefined;
-      const scale = isActive ? 1.15 : 1;
-      return leaflet.divIcon({
+  const planeIcon = useMemo(
+    () =>
+      leaflet?.divIcon({
         className: "",
-        html: `<span style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:${ACCENT};border:2px solid #fafaf8;box-shadow:0 2px 6px rgba(0,0,0,0.2);color:#fafaf8;font-size:12px;font-weight:600;transform:scale(${scale});transition:transform 0.2s;">${order}</span>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-      });
-    },
+        html: PLANE_HTML,
+        iconSize: [30, 20],
+        iconAnchor: [15, 10],
+      }),
     [leaflet]
+  );
+
+  // Draw the line up to the current progress and move the plane to its tip.
+  const draw = useCallback(
+    (p: number) => {
+      const line = lineRef.current;
+      const plane = planeRef.current;
+      const map = mapRef.current;
+      if (!line || stops.length < 2) return;
+      const pts = partialRoute(stops, p);
+      line.setLatLngs(pts);
+      if (!plane || !map) return;
+      const head = pts[pts.length - 1];
+      plane.setLatLng(head);
+      const el = plane
+        .getElement()
+        ?.querySelector<HTMLElement>(".route-plane");
+      if (!el) return;
+      const travelling = p > 0.02 && p < stops.length - 1 - 0.02;
+      el.style.opacity = travelling ? "1" : "0";
+      const seg = Math.min(stops.length - 2, Math.floor(Math.max(0, p)));
+      const a = map.latLngToLayerPoint([stops[seg].lat, stops[seg].lng]);
+      const b = map.latLngToLayerPoint([stops[seg + 1].lat, stops[seg + 1].lng]);
+      const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+      el.style.transform = `rotate(${angle}deg)`;
+    },
+    [stops]
+  );
+
+  useMotionValueEvent(progress, "change", draw);
+
+  const handleMapReady = useCallback(
+    (map: LeafletMap) => {
+      mapRef.current = map;
+      onMapReady(map);
+      // Refs are attached by now; paint the current progress.
+      requestAnimationFrame(() => draw(progress.get()));
+    },
+    [draw, onMapReady, progress]
   );
 
   if (!leaflet || !reactLeaflet) {
     return (
-      <div className="skeleton-shimmer h-[420px] w-full rounded-2xl border border-border md:h-[480px]" />
+      <div
+        className={cn(
+          "skeleton-shimmer w-full rounded-2xl border border-border",
+          className
+        )}
+      />
     );
   }
 
@@ -127,30 +253,54 @@ function RouteMap({
       center={[centerLat, centerLng]}
       zoom={bounds ? undefined : 13}
       scrollWheelZoom={false}
-      className="route-map-container h-[420px] w-full rounded-2xl border border-border md:h-[480px]"
+      className={cn(
+        "route-map-container w-full rounded-2xl border border-border",
+        className
+      )}
       aria-label={`Route map of ${cityName}`}
     >
-      <MapRefBridge onMapReady={onMapReady} />
+      <MapRefBridge onMapReady={handleMapReady} />
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+        attribution={MAP_TILES.attribution}
+        url={MAP_TILES.url}
+        maxZoom={MAP_TILES.maxZoom}
       />
-      {routePath.length > 1 && (
-        <Polyline
-          positions={routePath}
-          pathOptions={{
-            color: ACCENT,
-            weight: 2,
-            opacity: 0.7,
-            dashArray: "6 8",
-          }}
-        />
+      {fullPath.length > 1 && (
+        <>
+          {/* faint pencil line of the whole route, inked over as you scroll */}
+          <Polyline
+            positions={fullPath}
+            pathOptions={{
+              color: ACCENT,
+              weight: 1.5,
+              opacity: 0.3,
+              dashArray: "2 7",
+            }}
+          />
+          <Polyline
+            ref={lineRef}
+            positions={fullPath.slice(0, 1)}
+            pathOptions={{
+              color: ACCENT,
+              weight: 2.5,
+              opacity: 0.9,
+              dashArray: "6 8",
+            }}
+          />
+        </>
       )}
-      {sortedStops.map((stop) => (
+      {stops.map((stop, index) => (
         <Marker
           key={stop.id}
           position={[stop.lat, stop.lng]}
-          icon={makeIcon(stop.order, activeStopId === stop.id)}
+          icon={iconFor(
+            stop.order,
+            activeStopId === stop.id
+              ? "active"
+              : index <= reachedIndex
+                ? "reached"
+                : "ahead"
+          )}
           eventHandlers={{
             mouseover: () => onStopHover(stop),
             mouseout: onStopLeave,
@@ -158,6 +308,16 @@ function RouteMap({
           }}
         />
       ))}
+      {fullPath.length > 1 && planeIcon && (
+        <Marker
+          ref={planeRef}
+          position={fullPath[0]}
+          icon={planeIcon}
+          interactive={false}
+          keyboard={false}
+          zIndexOffset={1000}
+        />
+      )}
     </MapContainer>
   );
 }
@@ -168,17 +328,60 @@ export function CityRouteSection({
   centerLng,
   stops,
 }: CityRouteSectionProps) {
+  const reduce = useReducedMotion();
+  const isDesktop = useIsDesktop();
   const [activeStop, setActiveStop] = useState<RouteStop | null>(null);
   const [previewPos, setPreviewPos] = useState<{ x: number; y: number } | null>(
     null
   );
   const mapRef = useRef<LeafletMap | null>(null);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const mapWrapRef = useRef<HTMLDivElement>(null);
 
   const sortedStops = useMemo(
     () => [...stops].sort((a, b) => a.order - b.order),
     [stops]
   );
+  const last = Math.max(0, sortedStops.length - 1);
+  const km = useMemo(() => routeLengthKm(sortedStops), [sortedStops]);
+
+  // Route progress in stops (0 .. last). Desktop: follows the list as you scroll.
+  // Mobile: draws itself once the map is on screen. Reduced motion: complete.
+  const progress = useMotionValue(reduce ? last : 0);
+  const [reachedIndex, setReachedIndex] = useState(reduce ? last : 0);
+  const scrollDriven = isDesktop && !reduce;
+
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 0.62", "end 0.62"],
+  });
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (scrollDriven) progress.set(v * last);
+  });
+  useMotionValueEvent(progress, "change", (v) => {
+    setReachedIndex(Math.floor(v + 0.001));
+  });
+
+  const mapInView = useInView(mapWrapRef, { once: true, margin: "-20% 0px" });
+
+  useEffect(() => {
+    if (reduce) {
+      progress.set(last);
+      return;
+    }
+    if (scrollDriven) {
+      progress.set(scrollYProgress.get() * last);
+      return;
+    }
+    if (!mapInView) return;
+    const controls = animate(progress, last, {
+      duration: 0.9 * last,
+      ease: "easeInOut",
+      delay: 0.6,
+    });
+    return () => controls.stop();
+  }, [reduce, scrollDriven, mapInView, last, progress, scrollYProgress]);
 
   const clearHideTimer = () => {
     if (hideTimer.current) {
@@ -223,84 +426,129 @@ export function CityRouteSection({
   };
 
   return (
-    <section className="section-padding bg-surface">
+    <section className="section-padding">
       <div className="container-narrow">
         <SectionHeading title="Route" subtitle={`Exploring ${cityName}`} />
+        <p className="label-mono -mt-8 mb-12 text-muted">
+          {sortedStops.length} stops
+          {km >= 0.1 && (
+            <>
+              <span className="mx-2 text-accent">&middot;</span>
+              {km < 10 ? km.toFixed(1) : Math.round(km)} km as the crow flies
+            </>
+          )}
+        </p>
 
-        <motion.div
-          {...fadeInUp}
-          className="grid gap-8 lg:grid-cols-5 lg:gap-10"
-        >
-          <div className="relative lg:col-span-3">
-            <RouteMap
-              cityName={cityName}
-              centerLat={centerLat}
-              centerLng={centerLng}
-              stops={stops}
-              activeStopId={activeStop?.id ?? null}
-              onStopHover={handleStopHover}
-              onStopLeave={handleStopLeave}
-              onMapReady={handleMapReady}
-            />
+        <div className="grid items-start gap-8 lg:grid-cols-5 lg:gap-12">
+          <div
+            ref={mapWrapRef}
+            className="relative lg:sticky lg:top-24 lg:col-span-3"
+          >
+            <motion.div
+              className="relative"
+              initial={reduce ? false : { rotate: -1.5, y: 30 }}
+              whileInView={reduce ? undefined : { rotate: 0, y: 0 }}
+              viewport={{ once: true, margin: "-15% 0px" }}
+              transition={{ duration: 1, ease }}
+            >
+              <RouteMap
+                cityName={cityName}
+                centerLat={centerLat}
+                centerLng={centerLng}
+                stops={sortedStops}
+                progress={progress}
+                reachedIndex={reachedIndex}
+                activeStopId={activeStop?.id ?? null}
+                onStopHover={handleStopHover}
+                onStopLeave={handleStopLeave}
+                onMapReady={handleMapReady}
+                className="h-[420px] md:h-[480px] lg:h-[calc(100dvh-9rem)] lg:max-h-[620px]"
+              />
 
-            {activeStop && previewPos && (
-              <div
-                className="pointer-events-none absolute z-[500] hidden md:block"
-                style={{
-                  left: previewPos.x,
-                  top: previewPos.y,
-                  transform: "translate(-50%, calc(-100% - 16px))",
-                }}
-              >
-                <RouteSpotPreview stop={activeStop} />
-              </div>
-            )}
+              {/* paper flap that folds away to unveil the map */}
+              {!reduce && (
+                <motion.div
+                  aria-hidden
+                  className="paper-grain absolute inset-0 z-10 origin-right rounded-2xl bg-kraft"
+                  initial={{ scaleX: 1 }}
+                  whileInView={{ scaleX: 0 }}
+                  viewport={{ once: true, margin: "-15% 0px" }}
+                  transition={{ duration: 1.1, ease: [0.7, 0, 0.25, 1], delay: 0.15 }}
+                />
+              )}
+
+              {activeStop && previewPos && (
+                <div
+                  className="pointer-events-none absolute z-[500] hidden md:block"
+                  style={{
+                    left: previewPos.x,
+                    top: previewPos.y,
+                    transform: "translate(-50%, calc(-100% - 16px))",
+                  }}
+                >
+                  <RouteSpotPreview stop={activeStop} />
+                </div>
+              )}
+            </motion.div>
           </div>
 
-          <ol className="flex flex-col gap-3 lg:col-span-2">
-            {sortedStops.map((stop) => (
-              <li key={stop.id}>
-                <button
-                  type="button"
-                  onMouseEnter={() => handleStopHover(stop)}
-                  onMouseLeave={handleStopLeave}
-                  onFocus={() => handleStopHover(stop)}
-                  onBlur={handleStopLeave}
-                  onClick={() => handleListClick(stop)}
-                  className={cn(
-                    "w-full rounded-xl border p-4 text-left transition-all duration-300",
-                    activeStop?.id === stop.id
-                      ? "border-accent bg-accent/5 shadow-sm"
-                      : "border-border/60 bg-background/50 hover:border-border hover:shadow-sm"
-                  )}
-                >
-                  <div className="flex gap-4">
-                    {stop.imageUrl && (
-                      <div className="relative hidden h-16 w-14 shrink-0 overflow-hidden rounded-lg sm:block">
-                        <Image
-                          src={stop.imageUrl}
-                          alt=""
-                          fill
-                          className="object-cover"
-                          sizes="56px"
-                        />
-                      </div>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <p className="heading-display text-lg text-foreground">
-                        <span className="text-accent">{stop.order}.</span>{" "}
-                        {stop.name}
-                      </p>
-                      {stop.note && (
-                        <p className="mt-1 text-sm leading-relaxed text-muted">
-                          {stop.note}
-                        </p>
+          <ol
+            ref={listRef}
+            className="flex flex-col gap-3 lg:col-span-2 lg:gap-[12vh] lg:py-[14vh]"
+          >
+            {sortedStops.map((stop, index) => {
+              const hovered = activeStop?.id === stop.id;
+              const current = scrollDriven && index === reachedIndex;
+              const ahead = scrollDriven && index > reachedIndex;
+              return (
+                <li key={stop.id}>
+                  <Reveal variant="slideRight" delay={isDesktop ? 0 : index * 0.08}>
+                    <button
+                      type="button"
+                      onMouseEnter={() => handleStopHover(stop)}
+                      onMouseLeave={handleStopLeave}
+                      onFocus={() => handleStopHover(stop)}
+                      onBlur={handleStopLeave}
+                      onClick={() => handleListClick(stop)}
+                      className={cn(
+                        "w-full rounded-xl border p-4 text-left transition-all duration-500",
+                        hovered
+                          ? "border-accent bg-accent/5 shadow-sm"
+                          : current
+                            ? "border-accent/70 bg-note shadow-md lg:-translate-x-2"
+                            : "border-border/60 bg-background/60 hover:border-border hover:shadow-sm",
+                        ahead && !hovered && "opacity-55"
                       )}
-                    </div>
-                  </div>
-                </button>
-              </li>
-            ))}
+                    >
+                      <div className="flex gap-4">
+                        {stop.imageUrl && (
+                          <div className="relative hidden h-16 w-14 shrink-0 overflow-hidden rounded-lg sm:block">
+                            <Image
+                              src={stop.imageUrl}
+                              alt=""
+                              fill
+                              className="object-cover"
+                              sizes="56px"
+                            />
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="heading-display text-lg text-foreground">
+                            <span className="text-accent">{stop.order}.</span>{" "}
+                            {stop.name}
+                          </p>
+                          {stop.note && (
+                            <p className="mt-1 text-sm leading-relaxed text-muted">
+                              {stop.note}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </button>
+                  </Reveal>
+                </li>
+              );
+            })}
           </ol>
 
           {activeStop && (
@@ -308,7 +556,7 @@ export function CityRouteSection({
               <RouteSpotPreview stop={activeStop} className="w-full" />
             </div>
           )}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
