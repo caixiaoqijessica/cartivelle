@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Shop",
   description:
     "Travel-ready watercolour essentials from Cartivelle — sets, palettes, and tools for painted journeys.",
+  alternates: { canonical: "/shop" },
 };
 
 export default function ShopPage() {

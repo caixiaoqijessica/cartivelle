@@ -90,7 +90,15 @@ export interface CityPreview {
   watercolor: GalleryImage | null;
 }
 
-export type ProductCategory = "sets" | "palettes" | "tools";
+/** Supplies ("sets", "palettes", "tools") and the artist's own work ("postcards" onwards). */
+export type ProductCategory =
+  | "sets"
+  | "palettes"
+  | "tools"
+  | "postcards"
+  | "cards"
+  | "prints"
+  | "downloads";
 
 export interface Product {
   id: string;
@@ -100,6 +108,7 @@ export interface Product {
   category: ProductCategory;
   image: string;
   tags: string[];
+  /** The place a painting shows; it then appears on that city's page. */
   citySlug?: string;
 }
 

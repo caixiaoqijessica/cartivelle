@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Gallery",
   description:
     "Browse watercolor postcards and travel photography from Glasgow, Paris, Prague, and beyond.",
+  alternates: { canonical: "/gallery" },
 };
 
 export default function GalleryPage() {

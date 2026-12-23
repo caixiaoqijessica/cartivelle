@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Learn about the artist behind Cartivelle — watercolor postcards and travel photography from around the world.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

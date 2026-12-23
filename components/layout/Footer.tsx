@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { StampIcon } from "@/components/ui/StampIcons";
+import { EmailSignup } from "@/components/signup/EmailSignup";
 
 const links = [
   { href: "/gallery", label: "Gallery" },
@@ -10,6 +11,9 @@ const links = [
 export function Footer() {
   return (
     <footer className="bg-ink text-chalk">
+      <div className="container-narrow flex justify-center pt-12 empty:hidden md:justify-start">
+        <EmailSignup variant="footer" />
+      </div>
       <div className="container-narrow flex flex-col items-center gap-8 pt-12 pb-10 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col items-center gap-3 md:items-start">
           <p className="font-hand flex items-center gap-2 text-3xl">

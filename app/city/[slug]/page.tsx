@@ -19,6 +19,9 @@ import { JournalSection } from "@/components/city/JournalSection";
 import { NextStop } from "@/components/city/NextStop";
 import { ItineraryTimeline, type TripDayLink } from "@/components/city/ItineraryTimeline";
 import { UkOpenFeature } from "@/components/city/UkOpenFeature";
+import { CityShopShelf } from "@/components/city/CityShopShelf";
+import { EmailSignup } from "@/components/signup/EmailSignup";
+import { getArtProductsForCity } from "@/data/products";
 
 interface CityPageProps {
   params: Promise<{ slug: string }>;
@@ -38,13 +41,15 @@ export async function generateMetadata({
     return { title: "City Not Found" };
   }
 
+  // The share image is the postcard drawn by ./opengraph-image.tsx.
   return {
     title: `${city.name} — Travel Journal`,
     description: `Explore travel photography and watercolor postcards from ${city.name}, ${city.country}.`,
+    alternates: { canonical: `/city/${city.slug}` },
     openGraph: {
       title: `${city.name} — Travel Journal`,
-      description: city.journal.slice(0, 160),
-      images: [{ url: city.heroImage }],
+      description: firstSentence(city.journal),
+      type: "article",
     },
   };
 }
@@ -132,6 +137,8 @@ export default async function CityPage({ params }: CityPageProps) {
           cityName={city.name}
           visitedDate={city.visitedDate}
         />
+        <CityShopShelf cityName={city.name} products={getArtProductsForCity(slug)} />
+        <EmailSignup />
         <NextStop
           slug={next.slug}
           name={next.name}
