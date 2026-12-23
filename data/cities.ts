@@ -9,9 +9,9 @@ export const cities: Omit<City, "mapSpots" | "routeStops">[] = [
     lng: -4.2518,
     visitedDate: "2026-05-22",
     heroImage: "/heroes/glasgow.webp",
-    journal: `Glasgow greets you with sandstone glow and park light — Kelvingrove especially, where the museum rises out of the trees like something from a storybook. The city feels generous: wide avenues, unexpected art, and rain that turns everything softly reflective.
+    journal: `Glasgow was the first base of the trip, four nights reached by a long train up from London on the day of landing.
 
-I painted here in brief windows between showers, chasing the green of the park and the warm stone of the West End. Glasgow doesn't perform for visitors; it simply is itself, unhurried and honest.`,
+Sunday was for the West End: the University of Glasgow and the Hunterian Museum, gyros for lunch on campus, and Kelvingrove Art Gallery and Museum across the park. The afternoon crossed to the east side for the cathedral and the Necropolis on the hill behind it, then went back into the city centre. The days either side went out to the Highlands and to Edinburgh.`,
   },
   {
     slug: "highlands",
@@ -33,9 +33,9 @@ At Glenfinnan the curved viaduct is the one the steam train crosses in the Harry
     lng: -3.1883,
     visitedDate: "2026-05-25",
     heroImage: "/heroes/edinburgh.webp",
-    journal: `Edinburgh is vertical drama — castle on the crag, closes dropping away into shadow, the Arthur's Seat silhouette always watching. Morning mist makes the Old Town feel like a watercolor left out in the rain.
+    journal: `Edinburgh was a day trip from Glasgow, under an hour each way on the train.
 
-Every turn offers a new composition: cobbles, chimneys, the glint of the Firth of Forth. I worked in muted greys and warm stone ochres, trying to capture a city that has been painted ten thousand times and still surprises.`,
+The Old Town and the Royal Mile came first, then two hours at the castle on its rock. After a late lunch the afternoon went to the straight Georgian streets of the New Town and down to Dean Village on the Water of Leith, before the train back.`,
   },
   {
     slug: "leeds",
@@ -45,9 +45,9 @@ Every turn offers a new composition: cobbles, chimneys, the glint of the Firth o
     lng: -1.5491,
     visitedDate: "2026-05-26",
     heroImage: "/heroes/leeds.webp",
-    journal: `Leeds surprised me — a Victorian city with a modern pulse, arcades full of light and ironwork worth sketching for hours. The canals offer quiet corners away from the shopping streets.
+    journal: `Leeds was the middle base of the trip, four nights after a four-hour train down from Glasgow.
 
-My postcards from here lean industrial-romantic: brick, water, the amber glow of old lamps against wet pavement.`,
+Most days went out from here, to Knaresborough, York and Haworth. Leeds itself had the first afternoon in the city centre and one long evening for Kirkstall Abbey and the Abbey House Museum, the University of Leeds and the Royal Armouries.`,
   },
   {
     slug: "knaresborough",
@@ -57,9 +57,9 @@ My postcards from here lean industrial-romantic: brick, water, the amber glow of
     lng: -1.4694,
     visitedDate: "2026-05-27",
     heroImage: "/heroes/knaresborough.webp",
-    journal: `Knaresborough hangs over the Nidd gorge like something improbable — the castle ruin, the rowing boats, the viaduct threading the valley. It is storybook England without trying.
+    journal: `Knaresborough was a day trip from Leeds, on a Wednesday, which is market day.
 
-I painted from the castle cliffs downward, letting the river carry the composition. Soft greens, limestone pale, a red train crossing the viaduct if you are lucky with timing.`,
+The castle came first, with the view down to the viaduct over the River Nidd, then lunch, Market Place and Blind Jack's pub. After that the river led to Mother Shipton's Cave and its petrifying well, and the way home stopped in Harrogate for its little shops and afternoon tea.`,
   },
   {
     slug: "york",
@@ -69,9 +69,9 @@ I painted from the castle cliffs downward, letting the river carry the compositi
     lng: -1.0815,
     visitedDate: "2026-05-28",
     heroImage: "/heroes/york.webp",
-    journal: `York is layered time — Roman walls, medieval streets, the Minster lifting above it all like a prayer in stone. The Shambles at dusk, lit warm against blue hour sky, is irresistible to paint.
+    journal: `York was a day trip from Leeds, a little over twenty minutes away by train.
 
-I worked slowly here, building washes for the cathedral's tracery and the crooked timber frames. Every postcard feels like a page from a history book softened by pigment.`,
+The morning was the old city on foot: the ruins of St Mary's Abbey, York Minster, a stretch of the medieval walls and the Shambles. After lunch came the Jorvik Viking Centre, Viking-age York rebuilt on the spot where it was dug up, before the train back to Leeds.`,
   },
   {
     slug: "haworth",
@@ -81,9 +81,9 @@ I worked slowly here, building washes for the cathedral's tracery and the crooke
     lng: -1.9486,
     visitedDate: "2026-05-29",
     heroImage: "/heroes/haworth.webp",
-    journal: `Haworth climbs a hill like a Brontë novel made stone — cobbled Main Street, moorland waiting at the edge of town, a sense of literary ghostliness in the mist.
+    journal: `Haworth was reached the old way: a train from Leeds to Keighley, then the steam railway up the valley.
 
-I painted the steep street in wet grey and chimney smoke, tiny figures with umbrellas. The moors above deserve their own series entirely — purple heather, endless wind.`,
+The village belongs to the Brontës. Their family home, now the Parsonage Museum, is where Jane Eyre and Wuthering Heights were written, at the top of a steep cobbled Main Street of little shops. The steam train went back down to Keighley mid-afternoon, in time for an evening in Leeds.`,
   },
   {
     slug: "london",
