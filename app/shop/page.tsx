@@ -5,7 +5,7 @@ import { ShopPageClient } from "@/components/shop/ShopPageClient";
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "Travel-ready watercolour essentials from Cartivelle — sets, palettes, and tools for painted journeys.",
+    "Watercolour postcard sets, cards and prints from the Cartivelle travel journal, opening March 2027.",
   alternates: { canonical: "/shop" },
 };
 

@@ -40,7 +40,8 @@ function loadCartFromStorage(): CartItem[] {
       (item) =>
         typeof item.productId === "string" &&
         typeof item.quantity === "number" &&
-        item.quantity > 0
+        item.quantity > 0 &&
+        products.some((p) => p.id === item.productId)
     );
   } catch {
     return [];

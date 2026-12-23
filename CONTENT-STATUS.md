@@ -97,7 +97,12 @@ site: check whether they're your words.
 | London | UK Open section: final 13–1, semi-final, prize fund, player count | Facts and results from the World Nineball Tour, linked. Scoreboard, balls and table drawing are original | 🌐 |
 | About | Passport of the fictional Republic of Elsewhere: bearer's note, observations, visa notes, UV hidden ink, constellations, the refused Trisolaris visa | Written by Claude as fiction, from your ideas | 🟡 |
 | About | "Tucked in the back" postcard checklist: Painting your city, Postcard swaps, Travel & art collabs | Written by Claude | 🟡 |
-| Shop | Both products: names, descriptions and photos | Placeholder text and random photos | ⬜ |
+| About | Contact email, jessica2013jy36@gmail.com. Added to the page after it loads, so simple scrapers don't find it. The placeholder email and the fake Etsy shop link were removed | Yours | ✅ |
+| About | Instagram "@jjessycac". The link goes to the Instagram home page, not a profile | From the original build | ❔ |
+| About and Shop | Commission note ("a place you'd like painted?") and the pre-filled commission email: subject and questions | Written by Claude | 🟡 |
+| About | Passport "Available from": "March 2027: postcard sets, cards and prints in the shop. Commissions by request." | Written by Claude, from your plan | 🟡 |
+| Shop | "Opening March 2027" page: intro, the four things coming (postcard sets, greeting cards, prints, printable postcards) and their notes | Written by Claude, from your plan | 🟡 |
+| Shop | Products for sale | None yet. The two placeholder products and their random photos were removed | — |
 
 ## Keeping this up to date
 

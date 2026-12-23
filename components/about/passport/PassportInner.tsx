@@ -141,15 +141,18 @@ export function CustomsPage({ page, etsy, className }: { page: number; etsy?: Co
           The UK, Ireland and Europe, from Glasgow to Wrocław. More cities on the horizon.
         </FormRow>
         <FormRow n={4} label="Available from">
-          Prints on{" "}
           {etsy ? (
-            <a href={etsy.href} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/50 underline-offset-4 hover:text-accent-deep">
-              Etsy
-            </a>
+            <>
+              Prints on{" "}
+              <a href={etsy.href} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/50 underline-offset-4 hover:text-accent-deep">
+                Etsy
+              </a>
+              .
+            </>
           ) : (
-            "Etsy"
-          )}
-          . Originals in small batches throughout the year.
+            "March 2027: postcard sets, cards and prints in the shop."
+          )}{" "}
+          Commissions by request.
         </FormRow>
       </div>
 

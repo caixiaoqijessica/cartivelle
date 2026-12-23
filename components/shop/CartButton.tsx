@@ -1,10 +1,14 @@
 "use client";
 
 import { useCart } from "@/context/CartContext";
+import { products } from "@/data/products";
 import { cn } from "@/lib/utils";
 
 export function CartButton({ className }: { className?: string }) {
   const { itemCount, openCart } = useCart();
+
+  // Hidden while the shop has nothing for sale.
+  if (products.length === 0) return null;
 
   return (
     <button

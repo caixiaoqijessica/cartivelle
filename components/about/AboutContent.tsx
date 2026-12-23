@@ -6,25 +6,25 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PostcardChecklist, type ContactLink } from "@/components/about/PostcardChecklist";
 import { PassportBook } from "@/components/about/passport/PassportBook";
 import type { PassportEntry } from "@/components/about/passport/passport-data";
+import { CommissionButton } from "@/components/contact/CommissionButton";
+import { useContactEmail } from "@/lib/contact";
 
-// TODO: placeholder links; swap in the real Instagram, Etsy and email.
-const emailLink: ContactLink = {
-  label: "Email",
-  href: "mailto:hello@wanderandwash.com",
-  handle: "hello@wanderandwash.com",
-};
-
-const socialLinks: ContactLink[] = [
+// TODO: link the Instagram profile itself, and add Etsy once the shop exists.
+const otherLinks: ContactLink[] = [
   { label: "Instagram", href: "https://instagram.com", handle: "@jjessycac" },
-  { label: "Etsy", href: "https://etsy.com", handle: "Wander & Wash Shop" },
-  emailLink,
 ];
 
 // TODO: placeholder portrait; swap in Jessica's own photo.
 const PORTRAIT = "https://picsum.photos/seed/artist-portrait/480/640";
 
 export function AboutContent({ entries }: { entries: PassportEntry[] }) {
-  const otherLinks = socialLinks.filter((link) => link !== emailLink);
+  // The address only appears once the page runs in a browser (see lib/contact.ts).
+  const email = useContactEmail();
+  const emailLink: ContactLink = {
+    label: "Email",
+    href: email ? `mailto:${email}` : "#connect",
+    handle: email || "email me",
+  };
 
   return (
     <div className="pt-16">
@@ -42,6 +42,15 @@ export function AboutContent({ entries }: { entries: PassportEntry[] }) {
 
           <motion.div {...fadeInUp}>
             <PostcardChecklist chatHref={emailLink.href} links={otherLinks} />
+          </motion.div>
+
+          <motion.div {...fadeInUp} className="mt-16 flex flex-col items-center gap-4 text-center">
+            <p className="font-hand text-2xl text-accent-deep">a place you&rsquo;d like painted?</p>
+            <p className="max-w-md text-sm leading-relaxed text-muted">
+              Homes, cafés, wedding venues or a city that means something to you. Tell me the
+              place, the size and when you need it.
+            </p>
+            <CommissionButton />
           </motion.div>
         </div>
       </section>
