@@ -4,7 +4,9 @@ import {
   getCities,
   getCityBySlug,
   getImagesByCityAndType,
+  getItinerary,
 } from "@/lib/data";
+import { UK_TRIP, ukOpen2026, ukTripItinerary } from "@/data/uk-trip-2026";
 import { formatDate } from "@/lib/utils";
 import { firstSentence, formatCoords } from "@/lib/story";
 import { CityStory, ToneSection } from "@/components/city/CityStory";
@@ -15,6 +17,8 @@ import { CityRouteSection } from "@/components/city/CityRouteSection";
 import { CityGallery } from "@/components/city/CityGallery";
 import { JournalSection } from "@/components/city/JournalSection";
 import { NextStop } from "@/components/city/NextStop";
+import { ItineraryTimeline, type TripDayLink } from "@/components/city/ItineraryTimeline";
+import { UkOpenFeature } from "@/components/city/UkOpenFeature";
 
 interface CityPageProps {
   params: Promise<{ slug: string }>;
@@ -66,6 +70,15 @@ export default async function CityPage({ params }: CityPageProps) {
   const cities = getCities();
   const next = cities[(cities.findIndex((c) => c.slug === slug) + 1) % cities.length];
 
+  // The real day-by-day plan, where the city was on a trip with one.
+  const itinerary = getItinerary(slug);
+  const tripDays: TripDayLink[] = [];
+  for (const day of ukTripItinerary) {
+    if (tripDays.some((d) => d.tripDay === day.tripDay)) continue;
+    const dayCity = cities.find((c) => c.slug === day.citySlug);
+    tripDays.push({ tripDay: day.tripDay, date: day.date, citySlug: day.citySlug, cityName: dayCity?.name ?? day.citySlug });
+  }
+
   return (
     <CityStory>
       <ToneSection tone="paper">
@@ -88,6 +101,20 @@ export default async function CityPage({ params }: CityPageProps) {
             centerLng={city.lng}
             stops={city.routeStops}
           />
+          {itinerary.length > 0 && (
+            <ItineraryTimeline
+              cityName={city.name}
+              citySlug={city.slug}
+              days={itinerary}
+              trip={{ name: UK_TRIP.name, dateRange: UK_TRIP.dateRange, days: tripDays }}
+            />
+          )}
+        </ToneSection>
+      )}
+
+      {ukOpen2026.citySlug === slug && (
+        <ToneSection tone="ink">
+          <UkOpenFeature />
         </ToneSection>
       )}
 

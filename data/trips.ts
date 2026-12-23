@@ -20,43 +20,6 @@ function days(
 }
 
 export const trips: TripDay[] = [
-  ...days("glasgow", "2024-06-12", [
-    {
-      title: "Kelvingrove & West End",
-      activities: [
-        "Morning walk through Kelvingrove Park",
-        "Sketched the museum facade from the lawns",
-        "Coffee on Byres Road",
-        "Started a watercolor of the park trees",
-      ],
-    },
-    {
-      title: "River Clyde & City Centre",
-      activities: [
-        "Explored the Riverside Museum area",
-        "Photographed the Clyde at golden hour",
-        "Finished Kelvingrove postcard",
-      ],
-    },
-  ]),
-  ...days("edinburgh", "2024-06-15", [
-    {
-      title: "Old Town & Royal Mile",
-      activities: [
-        "Walked the Royal Mile at opening hour",
-        "Sketched St Giles' Cathedral",
-        "Afternoon tea near the Castle",
-      ],
-    },
-    {
-      title: "Arthur's Seat & New Town",
-      activities: [
-        "Sunrise hike up Arthur's Seat",
-        "Painted the city panorama",
-        "Evening stroll through Georgian streets",
-      ],
-    },
-  ]),
   ...days("aberdeen", "2024-07-02", [
     {
       title: "Harbour & Footdee",
@@ -91,23 +54,6 @@ export const trips: TripDay[] = [
       ],
     },
   ]),
-  ...days("leeds", "2024-05-20", [
-    {
-      title: "Arcades & Markets",
-      activities: [
-        "Victorian arcades photography walk",
-        "Sketched County Arcade ironwork",
-        "Kirkgate Market browsing",
-      ],
-    },
-    {
-      title: "Canals",
-      activities: [
-        "Leeds-Liverpool canal towpath walk",
-        "Painted a canal-side scene",
-      ],
-    },
-  ]),
   ...days("manchester", "2024-05-22", [
     {
       title: "Castlefield & Canals",
@@ -123,57 +69,6 @@ export const trips: TripDay[] = [
         "Street art and café sketching",
         "John Rylands Library visit",
         "Finished Manchester postcard",
-      ],
-    },
-  ]),
-  ...days("haworth", "2024-05-18", [
-    {
-      title: "Main Street & Parsonage",
-      activities: [
-        "Early morning on cobbled Main Street",
-        "Brontë Parsonage Museum visit",
-        "Painted the steep village hill",
-      ],
-    },
-    {
-      title: "Moors",
-      activities: [
-        "Walk on the Yorkshire moors",
-        "Photographed heather and dry stone walls",
-      ],
-    },
-  ]),
-  ...days("york", "2024-05-25", [
-    {
-      title: "Minster & Shambles",
-      activities: [
-        "York Minster exterior sketches",
-        "The Shambles at dusk",
-        "Walked the city walls",
-      ],
-    },
-    {
-      title: "River Ouse",
-      activities: [
-        "Riverside walk and boat photos",
-        "Completed York Minster watercolor",
-      ],
-    },
-  ]),
-  ...days("knaresborough", "2024-05-26", [
-    {
-      title: "Castle & Viaduct",
-      activities: [
-        "Knaresborough Castle views over the Nidd",
-        "Painted the railway viaduct",
-        "Rowing boats on the river",
-      ],
-    },
-    {
-      title: "Market & Gorge",
-      activities: [
-        "Market square sketches",
-        "Riverside path photography",
       ],
     },
   ]),

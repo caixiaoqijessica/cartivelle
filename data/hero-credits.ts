@@ -6,6 +6,26 @@ import type { PhotoCredit } from "@/lib/types";
  * Replace a city's heroImage with your own photo and delete its entry here.
  */
 export const heroCredits: Record<string, PhotoCredit> = {
+  "highlands": {
+    author: "Daniel Kraft",
+    license: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Jacobite_on_Glenfinnan_Viaduct_1_20211024.jpg",
+  },
+  "london": {
+    author: "Diego Delso",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Puente_de_la_Torre,_Londres,_Inglaterra,_2014-08-11,_DD_092.JPG",
+  },
+  "oxford": {
+    author: "Mike Peel",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Radcliffe_Camera,_Oxford.jpg",
+  },
+  "cotswolds": {
+    author: "Saffron Blaze",
+    license: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Bridge-over_Bourton_Waters.jpg",
+  },
   "glasgow": {
     author: "Michael D Beckwith",
     license: "CC0",

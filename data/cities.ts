@@ -7,11 +7,23 @@ export const cities: Omit<City, "mapSpots" | "routeStops">[] = [
     country: "United Kingdom",
     lat: 55.8642,
     lng: -4.2518,
-    visitedDate: "2024-06-12",
+    visitedDate: "2026-05-22",
     heroImage: "/heroes/glasgow.webp",
     journal: `Glasgow greets you with sandstone glow and park light — Kelvingrove especially, where the museum rises out of the trees like something from a storybook. The city feels generous: wide avenues, unexpected art, and rain that turns everything softly reflective.
 
 I painted here in brief windows between showers, chasing the green of the park and the warm stone of the West End. Glasgow doesn't perform for visitors; it simply is itself, unhurried and honest.`,
+  },
+  {
+    slug: "highlands",
+    name: "The Highlands",
+    country: "United Kingdom",
+    lat: 56.77,
+    lng: -5.25,
+    visitedDate: "2026-05-23",
+    heroImage: "/heroes/highlands.webp",
+    journal: `One long day north of Glasgow, out to Glen Coe and then on to Glenfinnan.
+
+At Glenfinnan the curved viaduct is the one the steam train crosses in the Harry Potter films, and a steam train still runs over it in summer.`,
   },
   {
     slug: "edinburgh",
@@ -19,11 +31,95 @@ I painted here in brief windows between showers, chasing the green of the park a
     country: "United Kingdom",
     lat: 55.9533,
     lng: -3.1883,
-    visitedDate: "2024-06-15",
+    visitedDate: "2026-05-25",
     heroImage: "/heroes/edinburgh.webp",
     journal: `Edinburgh is vertical drama — castle on the crag, closes dropping away into shadow, the Arthur's Seat silhouette always watching. Morning mist makes the Old Town feel like a watercolor left out in the rain.
 
 Every turn offers a new composition: cobbles, chimneys, the glint of the Firth of Forth. I worked in muted greys and warm stone ochres, trying to capture a city that has been painted ten thousand times and still surprises.`,
+  },
+  {
+    slug: "leeds",
+    name: "Leeds",
+    country: "United Kingdom",
+    lat: 53.8008,
+    lng: -1.5491,
+    visitedDate: "2026-05-26",
+    heroImage: "/heroes/leeds.webp",
+    journal: `Leeds surprised me — a Victorian city with a modern pulse, arcades full of light and ironwork worth sketching for hours. The canals offer quiet corners away from the shopping streets.
+
+My postcards from here lean industrial-romantic: brick, water, the amber glow of old lamps against wet pavement.`,
+  },
+  {
+    slug: "knaresborough",
+    name: "Knaresborough",
+    country: "United Kingdom",
+    lat: 54.0089,
+    lng: -1.4694,
+    visitedDate: "2026-05-27",
+    heroImage: "/heroes/knaresborough.webp",
+    journal: `Knaresborough hangs over the Nidd gorge like something improbable — the castle ruin, the rowing boats, the viaduct threading the valley. It is storybook England without trying.
+
+I painted from the castle cliffs downward, letting the river carry the composition. Soft greens, limestone pale, a red train crossing the viaduct if you are lucky with timing.`,
+  },
+  {
+    slug: "york",
+    name: "York",
+    country: "United Kingdom",
+    lat: 53.959,
+    lng: -1.0815,
+    visitedDate: "2026-05-28",
+    heroImage: "/heroes/york.webp",
+    journal: `York is layered time — Roman walls, medieval streets, the Minster lifting above it all like a prayer in stone. The Shambles at dusk, lit warm against blue hour sky, is irresistible to paint.
+
+I worked slowly here, building washes for the cathedral's tracery and the crooked timber frames. Every postcard feels like a page from a history book softened by pigment.`,
+  },
+  {
+    slug: "haworth",
+    name: "Haworth",
+    country: "United Kingdom",
+    lat: 53.8298,
+    lng: -1.9486,
+    visitedDate: "2026-05-29",
+    heroImage: "/heroes/haworth.webp",
+    journal: `Haworth climbs a hill like a Brontë novel made stone — cobbled Main Street, moorland waiting at the edge of town, a sense of literary ghostliness in the mist.
+
+I painted the steep street in wet grey and chimney smoke, tiny figures with umbrellas. The moors above deserve their own series entirely — purple heather, endless wind.`,
+  },
+  {
+    slug: "london",
+    name: "London",
+    country: "United Kingdom",
+    lat: 51.5072,
+    lng: -0.1276,
+    visitedDate: "2026-05-30",
+    heroImage: "/heroes/london.webp",
+    journal: `London was the last week of the trip: seven nights, a museum almost every day and two day trips out.
+
+The British Museum and the National Gallery, the Natural History Museum and the V&A, the City from the free Lookout and then the Museum of the Home. One night went to pool instead: the UK Open final in Brentwood, where Joshua Filler won the title 13–1.`,
+  },
+  {
+    slug: "oxford",
+    name: "Oxford",
+    country: "United Kingdom",
+    lat: 51.752,
+    lng: -1.2577,
+    visitedDate: "2026-06-01",
+    heroImage: "/heroes/oxford.webp",
+    journal: `A day trip from London to Oxford, for dinosaurs and the Great Hall.
+
+The Museum of Natural History keeps its skeletons under a Victorian glass roof, and the Great Hall at Christ Church is the college dining hall behind the one at Hogwarts in the films.`,
+  },
+  {
+    slug: "cotswolds",
+    name: "The Cotswolds",
+    country: "United Kingdom",
+    lat: 51.8841,
+    lng: -1.7573,
+    visitedDate: "2026-06-03",
+    heroImage: "/heroes/cotswolds.webp",
+    journal: `A day out of London into the Cotswolds, among villages of honey-coloured stone.
+
+Bourton-on-the-Water, sometimes called the Venice of the Cotswolds, is where the River Windrush runs shallow through the village under low stone bridges.`,
   },
   {
     slug: "aberdeen",
@@ -50,18 +146,6 @@ I walked the beach at Footdee, watched fishing boats, and painted small postcard
 I used loose cerulean washes for the bay and warm lamp light for the seafront pubs. Everything here smells of salt and wood smoke. It is the Scotland of postcards, but real.`,
   },
   {
-    slug: "leeds",
-    name: "Leeds",
-    country: "United Kingdom",
-    lat: 53.8008,
-    lng: -1.5491,
-    visitedDate: "2024-05-20",
-    heroImage: "/heroes/leeds.webp",
-    journal: `Leeds surprised me — a Victorian city with a modern pulse, arcades full of light and ironwork worth sketching for hours. The canals offer quiet corners away from the shopping streets.
-
-My postcards from here lean industrial-romantic: brick, water, the amber glow of old lamps against wet pavement.`,
-  },
-  {
     slug: "manchester",
     name: "Manchester",
     country: "United Kingdom",
@@ -74,40 +158,16 @@ My postcards from here lean industrial-romantic: brick, water, the amber glow of
 I painted the Castlefield basin at blue hour, when the water holds the sky and the brick turns deep rose. A city of makers, still making.`,
   },
   {
-    slug: "haworth",
-    name: "Haworth",
+    slug: "perth",
+    name: "Perth",
     country: "United Kingdom",
-    lat: 53.8298,
-    lng: -1.9486,
-    visitedDate: "2024-05-18",
-    heroImage: "/heroes/haworth.webp",
-    journal: `Haworth climbs a hill like a Brontë novel made stone — cobbled Main Street, moorland waiting at the edge of town, a sense of literary ghostliness in the mist.
+    lat: 56.395,
+    lng: -3.4308,
+    visitedDate: "2024-07-10",
+    heroImage: "/heroes/perth.webp",
+    journal: `Perth sits on the Tay with quiet Scottish grace — a compact city of stone and river light, Scone Palace nearby, the Highlands beginning just beyond the horizon.
 
-I painted the steep street in wet grey and chimney smoke, tiny figures with umbrellas. The moors above deserve their own series entirely — purple heather, endless wind.`,
-  },
-  {
-    slug: "york",
-    name: "York",
-    country: "United Kingdom",
-    lat: 53.959,
-    lng: -1.0815,
-    visitedDate: "2024-05-25",
-    heroImage: "/heroes/york.webp",
-    journal: `York is layered time — Roman walls, medieval streets, the Minster lifting above it all like a prayer in stone. The Shambles at dusk, lit warm against blue hour sky, is irresistible to paint.
-
-I worked slowly here, building washes for the cathedral's tracery and the crooked timber frames. Every postcard feels like a page from a history book softened by pigment.`,
-  },
-  {
-    slug: "knaresborough",
-    name: "Knaresborough",
-    country: "United Kingdom",
-    lat: 54.0089,
-    lng: -1.4694,
-    visitedDate: "2024-05-26",
-    heroImage: "/heroes/knaresborough.webp",
-    journal: `Knaresborough hangs over the Nidd gorge like something improbable — the castle ruin, the rowing boats, the viaduct threading the valley. It is storybook England without trying.
-
-I painted from the castle cliffs downward, letting the river carry the composition. Soft greens, limestone pale, a red train crossing the viaduct if you are lucky with timing.`,
+Not to be confused with its Australian namesake, this Perth is gentle: salmon-coloured sandstone, the Tay sweeping wide, cafés along the waterfront. I painted the city from Kinnoull Hill in soft grey-green washes.`,
   },
   {
     slug: "dublin",
@@ -420,18 +480,6 @@ I painted Central Park in autumn ochre and the Manhattan skyline from DUMBO, usi
     journal: `Tenerife is Atlantic light on volcanic stone — Teide rising above the clouds, banana plantations on terraced hillsides, black sand beaches that feel otherworldly.
 
 I painted Mount Teide from La Orotava and coastal villages in saturated blues and volcanic grey. The Canary Islands hold a palette unlike anywhere else in Europe — bold, sun-bleached, alive.`,
-  },
-  {
-    slug: "perth",
-    name: "Perth",
-    country: "United Kingdom",
-    lat: 56.395,
-    lng: -3.4308,
-    visitedDate: "2024-07-10",
-    heroImage: "/heroes/perth.webp",
-    journal: `Perth sits on the Tay with quiet Scottish grace — a compact city of stone and river light, Scone Palace nearby, the Highlands beginning just beyond the horizon.
-
-Not to be confused with its Australian namesake, this Perth is gentle: salmon-coloured sandstone, the Tay sweeping wide, cafés along the waterfront. I painted the city from Kinnoull Hill in soft grey-green washes.`,
   },
   {
     slug: "grand-canyon",

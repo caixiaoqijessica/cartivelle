@@ -1,21 +1,11 @@
 import type { MapSpot } from "@/lib/types";
+import { ukTripMapSpots } from "@/data/uk-trip-2026";
 
 type RawMapSpot = Omit<MapSpot, "order"> & { order?: number };
 
 /** Real-world coordinates for city page map pins. */
 export const cityMapSpots: Record<string, RawMapSpot[]> = {
-  glasgow: [
-    { id: "kelvingrove", name: "Kelvingrove Park", lat: 55.8686, lng: -4.2906 },
-    { id: "west-end", name: "West End", lat: 55.874, lng: -4.298 },
-    { id: "river-clyde", name: "River Clyde", lat: 55.857, lng: -4.254 },
-    { id: "george-square", name: "George Square", lat: 55.8611, lng: -4.25 },
-  ],
-  edinburgh: [
-    { id: "castle", name: "Edinburgh Castle", lat: 55.9486, lng: -3.1999 },
-    { id: "royal-mile", name: "Royal Mile", lat: 55.9502, lng: -3.1883 },
-    { id: "arthurs-seat", name: "Arthur's Seat", lat: 55.9445, lng: -3.1619 },
-    { id: "dean-village", name: "Dean Village", lat: 55.9526, lng: -3.2183 },
-  ],
+  ...ukTripMapSpots,
   aberdeen: [
     { id: "footdee", name: "Footdee", lat: 57.1378, lng: -2.0775 },
     { id: "union-street", name: "Union Street", lat: 57.1475, lng: -2.0975 },
@@ -28,35 +18,11 @@ export const cityMapSpots: Record<string, RawMapSpot[]> = {
     { id: "pier", name: "North Pier", lat: 56.418, lng: -5.474 },
     { id: "seafront", name: "Seafront", lat: 56.415, lng: -5.47 },
   ],
-  leeds: [
-    { id: "arcades", name: "Victorian Arcades", lat: 53.7975, lng: -1.543 },
-    { id: "canal", name: "Leeds Canal", lat: 53.792, lng: -1.548 },
-    { id: "kirkgate", name: "Kirkgate Market", lat: 53.796, lng: -1.537 },
-    { id: "city-square", name: "City Square", lat: 53.7969, lng: -1.5491 },
-  ],
   manchester: [
     { id: "castlefield", name: "Castlefield", lat: 53.474, lng: -2.254 },
     { id: "northern-quarter", name: "Northern Quarter", lat: 53.483, lng: -2.234 },
     { id: "john-rylands", name: "John Rylands Library", lat: 53.4803, lng: -2.2487 },
     { id: "salford-quays", name: "Salford Quays", lat: 53.4706, lng: -2.294 },
-  ],
-  haworth: [
-    { id: "main-street", name: "Main Street", lat: 53.831, lng: -1.957 },
-    { id: "parsonage", name: "Brontë Parsonage", lat: 53.8315, lng: -1.9573 },
-    { id: "moor", name: "Yorkshire Moors", lat: 53.84, lng: -1.97 },
-    { id: "station", name: "Haworth Station", lat: 53.828, lng: -1.954 },
-  ],
-  york: [
-    { id: "minster", name: "York Minster", lat: 53.9623, lng: -1.0819 },
-    { id: "shambles", name: "The Shambles", lat: 53.9596, lng: -1.0803 },
-    { id: "walls", name: "City Walls", lat: 53.959, lng: -1.078 },
-    { id: "ouse", name: "River Ouse", lat: 53.956, lng: -1.085 },
-  ],
-  knaresborough: [
-    { id: "castle", name: "Knaresborough Castle", lat: 54.007, lng: -1.465 },
-    { id: "nidd", name: "River Nidd", lat: 54.008, lng: -1.468 },
-    { id: "viaduct", name: "Railway Viaduct", lat: 54.009, lng: -1.463 },
-    { id: "market", name: "Market Square", lat: 54.0085, lng: -1.466 },
   ],
   dublin: [
     { id: "trinity", name: "Trinity College", lat: 53.3438, lng: -6.2546 },

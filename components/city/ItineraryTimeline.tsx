@@ -1,68 +1,122 @@
-"use client";
-
-import { motion } from "framer-motion";
-import type { TripDay } from "@/lib/types";
-import { staggerContainer, staggerItem } from "@/lib/motion";
+import type { ItineraryDay } from "@/lib/types";
+import { cn, formatDayShort } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { formatDate } from "@/lib/utils";
+import { Reveal } from "@/components/motion/Reveal";
+import { TransitionLink } from "@/components/transition/TransitionLink";
 
-interface ItineraryTimelineProps {
-  days: TripDay[];
+/** One day of the whole trip, for the strip of day numbers. */
+export interface TripDayLink {
+  tripDay: number;
+  date: string;
+  citySlug: string;
+  cityName: string;
 }
 
-export function ItineraryTimeline({ days }: ItineraryTimelineProps) {
+interface ItineraryTimelineProps {
+  cityName: string;
+  citySlug: string;
+  /** This city's days, in trip order. */
+  days: ItineraryDay[];
+  /** Every day of the trip, so the strip can link to the other pages. */
+  trip: { name: string; dateRange: string; days: TripDayLink[] };
+}
+
+const TILTS = [-0.6, 0.5, -0.3, 0.7, -0.5];
+
+/** The real day-by-day plan for this city, on torn notebook scraps. */
+export function ItineraryTimeline({ cityName, citySlug, days, trip }: ItineraryTimelineProps) {
+  const here = new Set(days.map((day) => day.tripDay));
+  const total = trip.days.length;
+  const span = days.length === 1 ? `Day ${days[0].tripDay}` : `Days ${listDays([...here])}`;
+
   return (
-    <section className="section-padding">
+    <section className="section-padding pt-0">
       <div className="container-narrow">
-        <SectionHeading title="Itinerary" subtitle="Day by day" />
+        <SectionHeading title="Itinerary" subtitle={`${trip.name}, ${trip.dateRange}`} />
 
-        <motion.div
-          variants={staggerContainer}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: "-60px" }}
-          className="relative space-y-0"
-        >
-          <div className="absolute top-0 bottom-0 left-[19px] w-px bg-border md:left-[23px]" />
+        <div className="-mt-6 mb-12">
+          <p className="label-mono mb-3 text-muted">
+            {span} of {total} in {cityName}
+          </p>
+          <ol className="flex flex-wrap gap-1.5" aria-label={`The ${total} days of the ${trip.name}`}>
+            {trip.days.map((day) => {
+              const current = here.has(day.tripDay);
+              const label = `Day ${day.tripDay}, ${formatDayShort(day.date)}: ${day.cityName}`;
+              const dot = cn(
+                "label-mono flex h-7 w-7 items-center justify-center rounded-full border text-[0.62rem] tracking-normal transition-colors",
+                current
+                  ? "border-accent-deep bg-accent-deep text-note"
+                  : "border-muted-light/70 text-muted hover:border-accent hover:text-accent-deep"
+              );
+              return (
+                <li key={day.tripDay}>
+                  {current || day.citySlug === citySlug ? (
+                    <span className={dot} title={label} aria-current={current ? "page" : undefined}>
+                      <span aria-hidden>{day.tripDay}</span>
+                      <span className="sr-only">{label}</span>
+                    </span>
+                  ) : (
+                    <TransitionLink slug={day.citySlug} className={dot} title={label}>
+                      <span aria-hidden>{day.tripDay}</span>
+                      <span className="sr-only">{label}</span>
+                    </TransitionLink>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
 
-          {days.map((day) => (
-            <motion.article
-              key={day.day}
-              variants={staggerItem}
-              className="relative pb-12 pl-12 md:pl-16"
-            >
-              <div className="absolute left-0 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background md:h-12 md:w-12">
-                <span className="text-xs font-medium text-accent md:text-sm">
-                  {day.day}
-                </span>
-              </div>
+        <ol className="flex flex-col gap-8 md:gap-10">
+          {days.map((day, index) => (
+            <li key={`${day.tripDay}-${day.citySlug}`}>
+              <Reveal variant="rise" delay={0.05}>
+                <article
+                  className="paper-shadow"
+                  style={{ transform: `rotate(${TILTS[index % TILTS.length]}deg)` }}
+                >
+                  <div className="torn-edge paper-grain flex flex-col gap-5 bg-note px-6 py-7 sm:flex-row sm:gap-8 md:px-9 md:py-8">
+                    <header className="flex shrink-0 items-baseline gap-3 sm:w-28 sm:flex-col sm:items-start sm:gap-1 sm:border-r sm:border-dashed sm:border-border sm:pr-6">
+                      <p className="label-mono text-accent-deep">Day</p>
+                      <p className="heading-display -mt-1 text-4xl leading-none text-foreground lining-nums md:text-5xl">
+                        {day.tripDay}
+                      </p>
+                      <time dateTime={day.date} className="label-mono text-muted">
+                        {formatDayShort(day.date)}
+                      </time>
+                    </header>
 
-              <div className="rounded-xl border border-border/60 bg-surface/50 p-6 transition-shadow duration-300 hover:shadow-sm">
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <h3 className="heading-display text-xl text-foreground md:text-2xl">
-                    {day.title}
-                  </h3>
-                  <time className="text-xs tracking-wide text-muted">
-                    {formatDate(day.date)}
-                  </time>
-                </div>
-
-                <ul className="mt-4 space-y-2">
-                  {day.activities.map((activity, i) => (
-                    <li
-                      key={i}
-                      className="flex gap-3 text-sm leading-relaxed text-muted md:text-base"
-                    >
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent/60" />
-                      {activity}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.article>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="heading-display text-2xl leading-tight text-foreground md:text-[1.7rem]">
+                        {day.title}
+                      </h3>
+                      <ul className="mt-4 divide-y divide-dashed divide-border">
+                        {day.items.map((item, i) => (
+                          <li key={i} className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:gap-5">
+                            {item.time && (
+                              <span className="label-mono shrink-0 pt-[0.3rem] text-accent-deep sm:w-28">
+                                {item.time}
+                              </span>
+                            )}
+                            <span className="leading-relaxed text-foreground/85">{item.text}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            </li>
           ))}
-        </motion.div>
+        </ol>
       </div>
     </section>
   );
+}
+
+/** "5 and 8", "9, 10 and 12". */
+function listDays(days: number[]) {
+  const sorted = [...days].sort((a, b) => a - b);
+  if (sorted.length <= 1) return String(sorted[0] ?? "");
+  return `${sorted.slice(0, -1).join(", ")} and ${sorted[sorted.length - 1]}`;
 }

@@ -7,7 +7,8 @@ import { getWroclawPublicId } from "@/data/wroclaw-images";
 import { trips } from "@/data/trips";
 import { images } from "@/data/images";
 import { cloudinaryUrl } from "@/lib/cloudinary";
-import type { RouteStop } from "@/lib/types";
+import type { MapSpot, RouteStop } from "@/lib/types";
+import { formatDayShort } from "@/lib/utils";
 
 function getActivityNotes(citySlug: string): string[] {
   return trips
@@ -54,6 +55,13 @@ function getStopNote(
   return notes[index] ?? spotName;
 }
 
+/** "Sun 24 May · 13:00" for pins from a real trip. */
+function getStopWhen(spot: MapSpot): string | undefined {
+  if (!spot.date) return undefined;
+  const day = formatDayShort(spot.date);
+  return spot.time ? `${day} · ${spot.time}` : day;
+}
+
 export function getRouteStops(citySlug: string): RouteStop[] {
   const spots = getMapSpotsForCity(citySlug);
 
@@ -63,7 +71,9 @@ export function getRouteStops(citySlug: string): RouteStop[] {
     name: spot.name,
     lat: spot.lat,
     lng: spot.lng,
-    note: getStopNote(citySlug, spot.id, spot.name, index),
-    imageUrl: getStopImageUrl(citySlug, spot.id, index),
+    when: getStopWhen(spot),
+    // A pin with its own note is from a real trip: no stand-in photo or made-up note.
+    note: spot.note ?? getStopNote(citySlug, spot.id, spot.name, index),
+    imageUrl: spot.note ? undefined : getStopImageUrl(citySlug, spot.id, index),
   }));
 }

@@ -29,6 +29,12 @@ export interface MapSpot {
   lat: number;
   lng: number;
   order: number;
+  /** One line about the visit, shown with the pin. */
+  note?: string;
+  /** ISO date of the visit, e.g. 2026-05-24. */
+  date?: string;
+  /** Time of day, e.g. "13:00". */
+  time?: string;
 }
 
 export interface RouteStop {
@@ -39,6 +45,8 @@ export interface RouteStop {
   lng: number;
   note?: string;
   imageUrl?: string;
+  /** When the stop was visited, e.g. "Sun 24 May · 13:00". */
+  when?: string;
 }
 
 export interface TripDay {
@@ -47,6 +55,23 @@ export interface TripDay {
   date: string;
   title: string;
   activities: string[];
+}
+
+export interface ItineraryItem {
+  /** "12:14–17:46", "18:30" or a word such as "Evening". */
+  time?: string;
+  text: string;
+}
+
+/** One day (or part of a day) of a real trip, shown on that city's page. */
+export interface ItineraryDay {
+  citySlug: string;
+  /** Day number within the whole trip. */
+  tripDay: number;
+  /** ISO date, e.g. 2026-05-24. */
+  date: string;
+  title: string;
+  items: ItineraryItem[];
 }
 
 export interface GalleryImage {

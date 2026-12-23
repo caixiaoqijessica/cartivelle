@@ -153,7 +153,8 @@ function RouteMap({
   }, []);
 
   const bounds = useMemo(() => {
-    if (!leaflet || stops.length === 0) return null;
+    // One pin has no area to fit: centre on it instead (below) at a street-level zoom.
+    if (!leaflet || stops.length < 2) return null;
     const latLngs = stops.map((stop) => [stop.lat, stop.lng] as LatLngExpression);
     return leaflet.latLngBounds(latLngs).pad(0.2);
   }, [leaflet, stops]);
@@ -250,8 +251,9 @@ function RouteMap({
   return (
     <MapContainer
       bounds={bounds ?? undefined}
-      center={[centerLat, centerLng]}
-      zoom={bounds ? undefined : 13}
+      boundsOptions={{ maxZoom: 16 }}
+      center={stops.length === 1 ? [stops[0].lat, stops[0].lng] : [centerLat, centerLng]}
+      zoom={bounds ? undefined : 15}
       scrollWheelZoom={false}
       className={cn(
         "route-map-container w-full rounded-2xl border border-border",
@@ -430,7 +432,7 @@ export function CityRouteSection({
       <div className="container-narrow">
         <SectionHeading title="Route" subtitle={`Exploring ${cityName}`} />
         <p className="label-mono -mt-8 mb-12 text-muted">
-          {sortedStops.length} stops
+          {sortedStops.length} {sortedStops.length === 1 ? "stop" : "stops"}
           {km >= 0.1 && (
             <>
               <span className="mx-2 text-accent">&middot;</span>
@@ -533,6 +535,9 @@ export function CityRouteSection({
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
+                          {stop.when && (
+                            <p className="label-mono mb-1 text-accent-deep">{stop.when}</p>
+                          )}
                           <p className="heading-display text-lg text-foreground">
                             <span className="text-accent">{stop.order}.</span>{" "}
                             {stop.name}
