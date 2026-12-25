@@ -76,10 +76,10 @@ export function getGalleryFilters(): {
   cities: { slug: string; name: string }[];
   years: number[];
 } {
-  const cityFilters = cities.map((city) => ({
-    slug: city.slug,
-    name: city.name,
-  }));
+  // Only places with pictures, so no filter leads to an empty page.
+  const cityFilters = cities
+    .filter((city) => images.some((img) => img.citySlug === city.slug))
+    .map((city) => ({ slug: city.slug, name: city.name }));
 
   const years = [...new Set(images.map((img) => img.year))].sort(
     (a, b) => b - a

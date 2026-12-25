@@ -24,6 +24,8 @@ export function GalleryPageClient({
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  const hasWatercolors = allImages.some((image) => image.type === "watercolor");
+
   const filteredImages = useMemo(() => {
     return allImages.filter((image) => {
       if (selectedCity && image.citySlug !== selectedCity) return false;
@@ -39,7 +41,7 @@ export function GalleryPageClient({
           <motion.div {...fadeInUp}>
             <SectionHeading
               title="Gallery"
-              subtitle="Watercolors & photography"
+              subtitle={hasWatercolors ? "Watercolors & photography" : "Photography"}
               align="center"
             />
           </motion.div>
@@ -59,6 +61,10 @@ export function GalleryPageClient({
             images={filteredImages}
             onImageClick={(index) => setLightboxIndex(index)}
           />
+
+          <p className="font-hand mt-16 text-center text-2xl text-accent-deep">
+            more photos and paintings on the way
+          </p>
         </div>
       </section>
 

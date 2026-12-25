@@ -145,7 +145,13 @@ export function CityGallery({ cityName, photos, watercolors }: CityGalleryProps)
           <SectionHeading
             tone="ink"
             title="Gallery"
-            subtitle="Photos & watercolors"
+            subtitle={
+              watercolors.length === 0
+                ? "Photos"
+                : photos.length === 0
+                  ? "Watercolors"
+                  : "Photos & watercolors"
+            }
           />
           <p className="label-mono -mt-8 mb-10 text-chalk-muted md:mt-0 md:mb-12">
             {images.length} {images.length === 1 ? "print" : "prints"} from{" "}

@@ -42,26 +42,28 @@ export function GalleryFilters({
         </div>
       </div>
 
-      <div>
-        <p className="mb-3 text-xs tracking-widest text-muted uppercase">
-          Year
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <FilterPill
-            label="All"
-            active={selectedYear === null}
-            onClick={() => onYearChange(null)}
-          />
-          {years.map((year) => (
+      {years.length > 1 && (
+        <div>
+          <p className="mb-3 text-xs tracking-widest text-muted uppercase">
+            Year
+          </p>
+          <div className="flex flex-wrap gap-2">
             <FilterPill
-              key={year}
-              label={String(year)}
-              active={selectedYear === year}
-              onClick={() => onYearChange(year)}
+              label="All"
+              active={selectedYear === null}
+              onClick={() => onYearChange(null)}
             />
-          ))}
+            {years.map((year) => (
+              <FilterPill
+                key={year}
+                label={String(year)}
+                active={selectedYear === year}
+                onClick={() => onYearChange(year)}
+              />
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

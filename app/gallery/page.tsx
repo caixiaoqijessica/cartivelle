@@ -5,7 +5,7 @@ import { GalleryPageClient } from "@/components/gallery/GalleryPageClient";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Browse watercolor postcards and travel photography from Glasgow, Paris, Prague, and beyond.",
+    "Jessica's own travel photography from Glasgow and Wrocław, with more places and paintings to come.",
   alternates: { canonical: "/gallery" },
 };
 

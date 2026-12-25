@@ -44,7 +44,7 @@ export async function generateMetadata({
   // The share image is the postcard drawn by ./opengraph-image.tsx.
   return {
     title: `${city.name} — Travel Journal`,
-    description: `Explore travel photography and watercolor postcards from ${city.name}, ${city.country}.`,
+    description: `${city.name}, ${city.country} in Jessica's digital atlas: a route map and travel journal.`,
     alternates: { canonical: `/city/${city.slug}` },
     openGraph: {
       title: `${city.name} — Travel Journal`,
@@ -123,13 +123,15 @@ export default async function CityPage({ params }: CityPageProps) {
         </ToneSection>
       )}
 
-      <ToneSection tone="ink">
-        <CityGallery
-          cityName={city.name}
-          photos={photos}
-          watercolors={watercolors}
-        />
-      </ToneSection>
+      {photos.length + watercolors.length > 0 && (
+        <ToneSection tone="ink">
+          <CityGallery
+            cityName={city.name}
+            photos={photos}
+            watercolors={watercolors}
+          />
+        </ToneSection>
+      )}
 
       <ToneSection tone="paper">
         <JournalSection
