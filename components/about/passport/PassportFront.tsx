@@ -15,6 +15,7 @@ import {
   machineLines,
   stampDate,
 } from "./passport-data";
+import { PortraitSketch } from "@/components/about/passport/PortraitSketch";
 
 const LEATHER = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='l'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23l)'/></svg>")`;
 
@@ -157,7 +158,8 @@ export function DataPage({
   countryCount,
   className,
 }: {
-  portrait: string;
+  /** Jessica's photo; a sketch is drawn while there isn't one. */
+  portrait?: string;
   firstVisit: string;
   cityCount: number;
   countryCount: number;
@@ -180,14 +182,17 @@ export function DataPage({
         <div className="grid grid-cols-[38%_1fr] gap-4 sm:gap-5">
           <div className="relative">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[3px] bg-surface ring-1 ring-black/10">
-              {/* TODO: placeholder portrait; swap in Jessica's own photo. */}
-              <Image
-                src={portrait}
-                alt="Passport photo of Jessica"
-                fill
-                sizes="(min-width: 1024px) 180px, 38vw"
-                className="object-cover contrast-[1.05] grayscale-[40%] sepia-[20%]"
-              />
+              {portrait ? (
+                <Image
+                  src={portrait}
+                  alt="Passport photo of Jessica"
+                  fill
+                  sizes="(min-width: 1024px) 180px, 38vw"
+                  className="object-cover contrast-[1.05] grayscale-[40%] sepia-[20%]"
+                />
+              ) : (
+                <PortraitSketch className="absolute inset-0 h-full w-full" />
+              )}
               {/* hologram */}
               <span
                 aria-hidden
@@ -233,7 +238,11 @@ export function DataPage({
           </div>
           {/* the small ghost portrait */}
           <div className="relative aspect-[3/4] w-10 shrink-0 overflow-hidden rounded-[2px] opacity-30 grayscale">
-            <Image src={portrait} alt="" fill sizes="40px" className="object-cover" />
+            {portrait ? (
+              <Image src={portrait} alt="" fill sizes="40px" className="object-cover" />
+            ) : (
+              <PortraitSketch className="absolute inset-0 h-full w-full" />
+            )}
           </div>
         </div>
 

@@ -78,7 +78,7 @@ export function PassportBook({
   links,
 }: {
   entries: PassportEntry[];
-  portrait: string;
+  portrait?: string;
   email: ContactLink;
   links: ContactLink[];
 }) {

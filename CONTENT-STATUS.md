@@ -103,6 +103,8 @@ site: check whether they're your words.
 | About | Passport of the fictional Republic of Elsewhere: bearer's note, observations, visa notes, UV hidden ink, constellations, the refused Trisolaris visa | Written by Claude as fiction, from your ideas | 🟡 |
 | About | "Tucked in the back" postcard checklist: Painting your city, Postcard swaps, Travel & art collabs | Written by Claude | 🟡 |
 | About | Contact email, jessica2013jy36@gmail.com. Added to the page after it loads, so simple scrapers don't find it. The placeholder email and the fake Etsy shop link were removed | Yours | ✅ |
+| About | Passport portrait: a sketch of a traveller in a sun hat, until there's a photo of you. The random stand-in photo was removed | Drawn by Claude | ⬜ |
+| Every page | Footer line: "Artwork by Jessica · Photo credits on each city page" | Written by Claude | 🟡 |
 | About | Instagram "@jjessycac". The link goes to the Instagram home page, not a profile | From the original build | ❔ |
 | About and Shop | Commission note ("a place you'd like painted?") and the pre-filled commission email: subject and questions | Written by Claude | 🟡 |
 | About | Passport "Available from": "March 2027: postcard sets, cards and prints in the shop. Commissions by request." | Written by Claude, from your plan | 🟡 |
@@ -116,6 +118,7 @@ changes a place's content.
 
 | To change | Edit |
 |---|---|
+| Passport portrait | Put your photo in `public/`, then set `PORTRAIT` in `components/about/AboutContent.tsx` |
 | Hero photo | Put the photo in `public/heroes/<place>.webp`, then delete that place's credit in `data/hero-credits.ts` |
 | Gallery photos and watercolours | `data/images.ts` (Wrocław's photos are in `data/wroclaw-images.ts`) |
 | Route pins | `data/uk-trip-2026.ts` for the UK trip, `data/city-map-spots.ts` for everywhere else |

@@ -14,8 +14,8 @@ const otherLinks: ContactLink[] = [
   { label: "Instagram", href: "https://instagram.com", handle: "@jjessycac" },
 ];
 
-// TODO: placeholder portrait; swap in Jessica's own photo.
-const PORTRAIT = "https://picsum.photos/seed/artist-portrait/480/640";
+// TODO: Jessica's own photo, e.g. "/portrait.webp" in public/. A sketch shows until then.
+const PORTRAIT: string | undefined = undefined;
 
 export function AboutContent({ entries }: { entries: PassportEntry[] }) {
   // The address only appears once the page runs in a browser (see lib/contact.ts).

@@ -22,9 +22,9 @@ export function Footer() {
             </span>
             wish you were here
           </p>
-          <p className="label-mono text-chalk-muted">
-            &copy; {new Date().getFullYear()} Cartivelle &middot; All artwork and
-            photography original
+          <p className="label-mono text-center text-chalk-muted md:text-left">
+            &copy; {new Date().getFullYear()} Cartivelle &middot; Artwork by Jessica
+            &middot; Photo credits on each city page
           </p>
         </div>
 
