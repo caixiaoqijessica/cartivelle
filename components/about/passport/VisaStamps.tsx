@@ -163,7 +163,7 @@ function VisaStamp({
     >
       <Link
         href={`/city/${entry.slug}`}
-        aria-label={`${entry.city}, ${entry.country}: visited ${spokenDate(entry.visited)}`}
+        aria-label={`${entry.city}, ${entry.country}: ${entry.visited ? `visited ${spokenDate(entry.visited)}` : "date to come"}`}
         className="block rounded-md outline-offset-4"
         style={{ color: ink }}
       >
@@ -345,7 +345,7 @@ function StampArt({
   idPrefix: string;
 }) {
   const country = entry.country.toUpperCase();
-  const date = stampDate(entry.visited);
+  const date = entry.visited ? stampDate(entry.visited) : "DATE TO COME";
 
   if (shape === "round") {
     // The passport can be on the page twice (book and phone layouts), so ids carry a prefix.

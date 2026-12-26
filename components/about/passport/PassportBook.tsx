@@ -85,8 +85,11 @@ export function PassportBook({
   const [uv, setUv] = useState(false);
   const torch = useHasMouse();
   const rootRef = useRef<HTMLDivElement>(null);
-  const stamps = [...entries].sort((a, b) => a.visited.localeCompare(b.visited));
-  const firstVisit = stamps[0]?.visited ?? "2023-01-01";
+  // Dated stamps in the order they were visited, then the ones still waiting for a date.
+  const stamps = [...entries].sort((a, b) =>
+    (a.visited ?? "9999").localeCompare(b.visited ?? "9999"),
+  );
+  const firstVisit = stamps[0]?.visited ?? "2026-05-22";
   const countryCount = new Set(stamps.map((s) => s.country)).size;
 
   // Visa pages come in pairs, so the customs page still lands on the left.

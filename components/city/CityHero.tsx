@@ -95,7 +95,9 @@ export function CityHero({ city }: CityHeroProps) {
                 animate={show ? { opacity: 1, x: 0 } : undefined}
                 transition={{ duration: 0.6, ease, delay: 0.9 }}
               >
-                visited {formatDate(city.visitedDate)}
+                {city.visitedDate
+                  ? `visited ${formatDate(city.visitedDate)}`
+                  : "journal coming soon"}
               </motion.p>
             </PaperCard>
           </motion.div>

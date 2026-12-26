@@ -8,9 +8,9 @@ import { PenWipe } from "@/components/motion/PenWipe";
 import { Postmark } from "@/components/ui/Postmark";
 
 interface JournalSectionProps {
-  journal: string;
+  journal?: string;
   cityName: string;
-  visitedDate: string;
+  visitedDate?: string;
 }
 
 const PULL_QUOTE = "Every city leaves a color on the palette.";
@@ -21,13 +21,36 @@ export function JournalSection({
   visitedDate,
 }: JournalSectionProps) {
   const reduce = useReducedMotion();
+
+  if (!journal) {
+    return (
+      <section className="section-padding">
+        <div className="container-narrow">
+          <SectionHeading title="Journal" subtitle={`Notes from ${cityName}`} />
+          <Reveal variant="rise" className="mx-auto max-w-3xl">
+            <div className="paper-shadow -rotate-[0.6deg]">
+              <div className="ruled-page torn-edge paper-grain py-12 pr-6 pl-16 md:py-16 md:pr-14 md:pl-20">
+                <p className="heading-display text-2xl leading-snug text-foreground md:text-3xl">
+                  Journal coming soon
+                </p>
+                <p className="font-hand mt-4 text-xl text-accent-deep">
+                  this page is still blank
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    );
+  }
+
   const paragraphs = journal.trim().split("\n\n");
-  const date = new Date(visitedDate);
+  const date = visitedDate ? new Date(visitedDate) : null;
   // Dates are plain YYYY-MM-DD (parsed as UTC); read them back in UTC.
   const month = date
-    .toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })
+    ?.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })
     .toUpperCase();
-  const year = String(date.getUTCFullYear());
+  const year = date ? String(date.getUTCFullYear()) : undefined;
 
   return (
     <section className="section-padding">
@@ -36,16 +59,18 @@ export function JournalSection({
 
         <Reveal variant="rise" className="relative mx-auto max-w-3xl">
           {/* VISITED postmark slammed onto the corner of the page */}
-          <div className="absolute -top-14 -right-2 z-10 w-40 text-accent-deep/80 mix-blend-multiply md:-top-16 md:-right-24 md:w-52">
-            <Reveal variant="stamp" delay={0.5} margin="-120px">
-              <Postmark
-                top="VISITED"
-                bottom={cityName.toUpperCase()}
-                line1={month}
-                line2={year}
-              />
-            </Reveal>
-          </div>
+          {month && year && (
+            <div className="absolute -top-14 -right-2 z-10 w-40 text-accent-deep/80 mix-blend-multiply md:-top-16 md:-right-24 md:w-52">
+              <Reveal variant="stamp" delay={0.5} margin="-120px">
+                <Postmark
+                  top="VISITED"
+                  bottom={cityName.toUpperCase()}
+                  line1={month}
+                  line2={year}
+                />
+              </Reveal>
+            </div>
+          )}
 
           <div className="paper-shadow -rotate-[0.6deg]">
             <div className="ruled-page torn-edge paper-grain py-12 pr-6 pl-16 md:py-16 md:pr-14 md:pl-20">

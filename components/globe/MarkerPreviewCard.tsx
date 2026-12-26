@@ -44,7 +44,8 @@ export function MarkerPreviewCard({ preview, below = false, onFly }: MarkerPrevi
           {city.name}
         </p>
         <p className="label-mono mt-0.5 text-muted">
-          {city.country} &middot; {formatDate(city.visitedDate)}
+          {city.country}
+          {city.visitedDate && <> &middot; {formatDate(city.visitedDate)}</>}
         </p>
         <p className="font-hand mt-1 text-base text-accent-deep underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-accent">
           click to fly there &rarr;

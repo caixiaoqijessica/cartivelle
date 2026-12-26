@@ -25,8 +25,8 @@ export interface PassportEntry {
   slug: string;
   city: string;
   country: string;
-  /** ISO date, e.g. 2024-06-12. */
-  visited: string;
+  /** ISO date, e.g. 2024-06-12. Missing until it is confirmed. */
+  visited?: string;
 }
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];

@@ -44,11 +44,13 @@ export async function generateMetadata({
   // The share image is the postcard drawn by ./opengraph-image.tsx.
   return {
     title: `${city.name} — Travel Journal`,
-    description: `${city.name}, ${city.country} in Jessica's digital atlas: a route map and travel journal.`,
+    description: city.journal
+      ? `${city.name}, ${city.country} in Jessica's digital atlas: a route map and travel journal.`
+      : `${city.name}, ${city.country} in Jessica's digital atlas. Journal coming soon.`,
     alternates: { canonical: `/city/${city.slug}` },
     openGraph: {
       title: `${city.name} — Travel Journal`,
-      description: firstSentence(city.journal),
+      description: city.journal ? firstSentence(city.journal) : "Journal coming soon.",
       type: "article",
     },
   };
@@ -91,11 +93,11 @@ export default async function CityPage({ params }: CityPageProps) {
         <CityMarquee
           name={city.name}
           country={city.country}
-          visited={formatDate(city.visitedDate)}
+          visited={city.visitedDate ? formatDate(city.visitedDate) : "journal coming soon"}
           coords={formatCoords(city.lat, city.lng)}
           postcard={postcard}
         />
-        <CityStatement text={firstSentence(city.journal)} />
+        {city.journal && <CityStatement text={firstSentence(city.journal)} />}
       </ToneSection>
 
       {city.routeStops.length > 0 && (
@@ -105,6 +107,7 @@ export default async function CityPage({ params }: CityPageProps) {
             centerLat={city.lat}
             centerLng={city.lng}
             stops={city.routeStops}
+            isRoute={itinerary.length > 0}
           />
           {itinerary.length > 0 && (
             <ItineraryTimeline

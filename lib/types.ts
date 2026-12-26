@@ -6,11 +6,13 @@ export interface City {
   country: string;
   lat: number;
   lng: number;
-  visitedDate: string;
+  /** ISO date. Left out until it is confirmed. */
+  visitedDate?: string;
   heroImage: string;
   /** Who took the hero photo, when it isn't Jessica's own. */
   heroCredit?: PhotoCredit;
-  journal: string;
+  /** Left out until it is written: the page says "journal coming soon". */
+  journal?: string;
   mapSpots: MapSpot[];
   routeStops: RouteStop[];
 }
@@ -47,14 +49,6 @@ export interface RouteStop {
   imageUrl?: string;
   /** When the stop was visited, e.g. "Sun 24 May · 13:00". */
   when?: string;
-}
-
-export interface TripDay {
-  citySlug: string;
-  day: number;
-  date: string;
-  title: string;
-  activities: string[];
 }
 
 export interface ItineraryItem {

@@ -2,10 +2,9 @@ import { cities } from "@/data/cities";
 import { heroCredits } from "@/data/hero-credits";
 import { getMapSpotsForCity } from "@/data/city-map-spots";
 import { images } from "@/data/images";
-import { trips } from "@/data/trips";
 import { ukTripItinerary } from "@/data/uk-trip-2026";
 import { getRouteStops } from "@/lib/route-stops";
-import type { City, CityPreview, GalleryImage, ItineraryDay, TripDay } from "@/lib/types";
+import type { City, CityPreview, GalleryImage, ItineraryDay } from "@/lib/types";
 
 function withCityExtras(city: Omit<City, "mapSpots" | "routeStops">): City {
   return {
@@ -24,12 +23,6 @@ export function getCityBySlug(slug: string): City | undefined {
   const city = cities.find((c) => c.slug === slug);
   if (!city) return undefined;
   return withCityExtras(city);
-}
-
-export function getTripDays(citySlug: string): TripDay[] {
-  return trips
-    .filter((trip) => trip.citySlug === citySlug)
-    .sort((a, b) => a.day - b.day);
 }
 
 /** The real itinerary days for a city, in trip order (empty for most cities). */

@@ -42,6 +42,8 @@ interface CityRouteSectionProps {
   centerLat: number;
   centerLng: number;
   stops: RouteStop[];
+  /** False when the pins are just landmarks, not a route Jessica travelled: no line or distance. */
+  isRoute: boolean;
 }
 
 const ACCENT = "#c17f59";
@@ -111,6 +113,7 @@ function MapRefBridge({
 
 function RouteMap({
   cityName,
+  isRoute,
   centerLat,
   centerLng,
   stops,
@@ -123,6 +126,7 @@ function RouteMap({
   className,
 }: {
   cityName: string;
+  isRoute: boolean;
   centerLat: number;
   centerLng: number;
   /** Already sorted by order. */
@@ -259,7 +263,7 @@ function RouteMap({
         "route-map-container w-full rounded-2xl border border-border",
         className
       )}
-      aria-label={`Route map of ${cityName}`}
+      aria-label={`${isRoute ? "Route map" : "Map"} of ${cityName}`}
     >
       <MapRefBridge onMapReady={handleMapReady} />
       <TileLayer
@@ -267,7 +271,7 @@ function RouteMap({
         url={MAP_TILES.url}
         maxZoom={MAP_TILES.maxZoom}
       />
-      {fullPath.length > 1 && (
+      {isRoute && fullPath.length > 1 && (
         <>
           {/* faint pencil line of the whole route, inked over as you scroll */}
           <Polyline
@@ -310,7 +314,7 @@ function RouteMap({
           }}
         />
       ))}
-      {fullPath.length > 1 && planeIcon && (
+      {isRoute && fullPath.length > 1 && planeIcon && (
         <Marker
           ref={planeRef}
           position={fullPath[0]}
@@ -329,6 +333,7 @@ export function CityRouteSection({
   centerLat,
   centerLng,
   stops,
+  isRoute,
 }: CityRouteSectionProps) {
   const reduce = useReducedMotion();
   const isDesktop = useIsDesktop();
@@ -430,10 +435,14 @@ export function CityRouteSection({
   return (
     <section className="section-padding">
       <div className="container-narrow">
-        <SectionHeading title="Route" subtitle={`Exploring ${cityName}`} />
+        <SectionHeading
+          title={isRoute ? "Route" : "Map"}
+          subtitle={isRoute ? `Exploring ${cityName}` : `Around ${cityName}`}
+        />
         <p className="label-mono -mt-8 mb-12 text-muted">
-          {sortedStops.length} {sortedStops.length === 1 ? "stop" : "stops"}
-          {km >= 0.1 && (
+          {sortedStops.length} {isRoute ? "stop" : "place"}
+          {sortedStops.length === 1 ? "" : "s"}
+          {isRoute && km >= 0.1 && (
             <>
               <span className="mx-2 text-accent">&middot;</span>
               {km < 10 ? km.toFixed(1) : Math.round(km)} km as the crow flies
@@ -455,6 +464,7 @@ export function CityRouteSection({
             >
               <RouteMap
                 cityName={cityName}
+                isRoute={isRoute}
                 centerLat={centerLat}
                 centerLng={centerLng}
                 stops={sortedStops}
