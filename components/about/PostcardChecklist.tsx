@@ -151,7 +151,7 @@ export function PostcardChecklist({
       {/* Room for the note to slide into; the hint sits here until then. */}
       <div className="flex h-44 items-start justify-center pt-8">
         <motion.p
-          className="font-hand text-lg text-muted-light"
+          className="font-hand text-lg text-muted"
           initial={false}
           animate={{ opacity: done ? 0 : 1 }}
           transition={{ duration: 0.3 }}
@@ -311,7 +311,7 @@ function PictureFrame({ layers, reduce }: { layers: number; reduce: boolean }) {
         <PostcardScene layers={layers} reduce={reduce} />
       </div>
       <motion.p
-        className="font-hand pointer-events-none absolute inset-0 flex items-center justify-center px-12 text-center text-lg leading-snug text-muted-light"
+        className="font-hand pointer-events-none absolute inset-0 flex items-center justify-center px-12 text-center text-lg leading-snug text-muted"
         initial={false}
         animate={{ opacity: layers ? 0 : 1 }}
         transition={{ duration: 0.3 }}

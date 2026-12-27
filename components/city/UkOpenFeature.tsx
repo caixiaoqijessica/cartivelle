@@ -45,7 +45,7 @@ export function UkOpenFeature() {
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="label-mono text-chalk/80">Final · race to {final.raceTo}</p>
-                  <p className="label-mono text-chalk/60">{ev.dates}</p>
+                  <p className="label-mono text-chalk/85">{ev.dates}</p>
                 </div>
 
                 <dl className="mt-6 divide-y divide-chalk/15">
@@ -60,7 +60,7 @@ export function UkOpenFeature() {
                 </dl>
 
                 <div className="mt-7">
-                  <p className="label-mono mb-3 text-chalk/70">Rack by rack</p>
+                  <p className="label-mono mb-3 text-chalk/85">Rack by rack</p>
                   <ol className="flex flex-wrap gap-1.5">
                     {[...final.racks].map((who, i) => {
                       const filler = who === "F";
@@ -79,14 +79,14 @@ export function UkOpenFeature() {
                       );
                     })}
                   </ol>
-                  <p className="mt-3 text-sm leading-relaxed text-chalk/75">
+                  <p className="mt-3 text-sm leading-relaxed text-chalk/85">
                     {cap(final.fastStart)}. {final.opponent.name.split(" ").pop()} won rack 10, then Filler took the
                     last four and finished with {final.finish}.
                   </p>
                 </div>
 
-                <p className="mt-6 border-t border-dashed border-chalk/20 pt-4 text-sm text-chalk/75">
-                  <span className="label-mono mr-2 text-chalk/60">Semi-final, earlier that day</span>
+                <p className="mt-6 border-t border-dashed border-chalk/20 pt-4 text-sm text-chalk/85">
+                  <span className="label-mono mr-2 text-chalk/85">Semi-final, earlier that day</span>
                   {champion.name} {semiFinal.score[0]}–{semiFinal.score[1]} {semiFinal.opponent.name} (
                   {semiFinal.opponent.code})
                 </p>
@@ -169,11 +169,11 @@ function ScoreRow({
 }) {
   return (
     <div className="flex items-center gap-4 py-3.5">
-      <span className="label-mono shrink-0 rounded border border-chalk/40 px-1.5 py-0.5 text-[0.62rem] text-chalk/85">
+      <span className="label-mono shrink-0 rounded border border-chalk/40 px-1.5 py-0.5 text-[0.7rem] text-chalk/85">
         {code}
       </span>
       <dt className="min-w-0 flex-1">
-        <span className={winner ? "heading-display text-2xl md:text-3xl" : "heading-display text-xl text-chalk/70 md:text-2xl"}>
+        <span className={winner ? "heading-display text-2xl md:text-3xl" : "heading-display text-xl text-chalk/85 md:text-2xl"}>
           {name}
         </span>
         {tag && <span className="font-hand ml-2 hidden text-lg text-[#f3d27a] sm:inline">{tag}</span>}

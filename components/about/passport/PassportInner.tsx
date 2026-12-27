@@ -48,13 +48,13 @@ export function BearerNotePage({ className }: { className?: string }) {
 export function ObservationsPage({ className }: { className?: string }) {
   return (
     <PassportPage side="right" title="Observations" page={3} watermark="pin" className={className}>
-      <p className="font-mono text-[9px] tracking-[0.14em] text-muted-light uppercase">
+      <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
         Official endorsements · Mentions officielles
       </p>
       <ol className="mt-3">
         {OBSERVATIONS.map((text, i) => (
           <li key={text} className="flex gap-3 border-b border-dashed border-[#2f6f73]/25 py-2.5">
-            <span className="pt-1 font-mono text-[10px] text-muted-light">{String(i + 1).padStart(2, "0")}</span>
+            <span className="pt-1 font-mono text-[11px] text-muted">{String(i + 1).padStart(2, "0")}</span>
             <p className="font-hand text-[1.15rem] leading-snug" style={{ color: OFFICER_BLUE }}>
               {text}
             </p>
@@ -97,7 +97,7 @@ export function ObservationsPage({ className }: { className?: string }) {
 function FormRow({ n, label, children }: { n: number; label: string; children: React.ReactNode }) {
   return (
     <div className="border-b border-[#2f6f73]/25 py-2">
-      <p className="font-mono text-[8.5px] tracking-[0.12em] text-muted-light uppercase">
+      <p className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
         {n}. {label}
       </p>
       <p className="font-hand mt-0.5 text-[1.12rem] leading-snug" style={{ color: OFFICER_BLUE }}>
@@ -161,7 +161,7 @@ export function CustomsPage({ page, etsy, className }: { page: number; etsy?: Co
         <Box checked>Postcards</Box>
         <Box checked={false}>Commercial quantities of snacks</Box>
       </div>
-      <p className="mt-3 font-mono text-[8.5px] tracking-[0.12em] text-muted-light uppercase">
+      <p className="mt-3 font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
         Anything else to declare?
       </p>
       <p className="font-hand text-[1.15rem]" style={{ color: OFFICER_BLUE }}>
@@ -206,12 +206,12 @@ export function ContactPage({
 
       <dl className="mt-3 space-y-2">
         <div>
-          <dt className="font-mono text-[8.5px] tracking-[0.12em] text-muted-light uppercase">Name / Nom</dt>
+          <dt className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">Name / Nom</dt>
           <dd className="font-script text-3xl leading-tight text-[#2f4a7a]">Jessica</dd>
         </div>
         {[email, ...links].map((link) => (
           <div key={link.label} className="border-b border-[#2f6f73]/20 pb-1.5">
-            <dt className="font-mono text-[8.5px] tracking-[0.12em] text-muted-light uppercase">{link.label}</dt>
+            <dt className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">{link.label}</dt>
             <dd className="text-[14px] font-medium">
               <a
                 href={link.href}
@@ -232,17 +232,17 @@ export function ContactPage({
         aria-label="Say hello by email"
       >
         <span className="flex-1 bg-[#fbf7ec] px-4 py-3">
-          <span className="block font-mono text-[8px] tracking-[0.22em] text-accent-deep">
+          <span className="block font-mono text-[11px] tracking-[0.22em] text-accent-deep">
             BOARDING PASS · CARTE D&rsquo;EMBARQUEMENT
           </span>
-          <span className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[9px] tracking-[0.1em] text-muted uppercase">
+          <span className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
             <span>From <b className="block text-[12px] font-medium text-foreground">Your inbox</b></span>
             <span>To <b className="block text-[12px] font-medium text-foreground">Jessica</b></span>
             <span>Flight <b className="block text-[12px] font-medium text-foreground">CRT 001</b></span>
             <span>Seat <b className="block text-[12px] font-medium text-foreground">1A · Window</b></span>
           </span>
         </span>
-        <span className="relative flex w-24 flex-col items-center justify-center gap-2 border-l-2 border-dashed border-[#fbf7ec] bg-accent px-2 text-center text-note transition-colors group-hover:bg-accent-deep">
+        <span className="relative flex w-24 flex-col items-center justify-center gap-2 border-l-2 border-dashed border-[#fbf7ec] bg-accent-deep px-2 text-center text-note transition-colors group-hover:bg-foreground">
           <svg viewBox="0 0 60 18" className="w-14" aria-hidden>
             {Array.from({ length: 22 }, (_, i) => (
               <rect key={i} x={i * 2.7} y="0" width={i % 3 ? 1.1 : 1.9} height="18" fill="currentColor" />

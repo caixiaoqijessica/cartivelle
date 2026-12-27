@@ -25,7 +25,7 @@ export function RouteSpotPreview({ stop, className }: RouteSpotPreviewProps) {
         </div>
       )}
       <p className="heading-display text-base leading-tight text-foreground">
-        <span className="text-accent">{stop.order}.</span> {stop.name}
+        <span className="text-accent-deep">{stop.order}.</span> {stop.name}
       </p>
       {stop.note && (
         <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">

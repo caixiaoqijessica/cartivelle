@@ -68,7 +68,7 @@ export function EmailSignup({ variant = "card" }: EmailSignupProps) {
             "min-w-0 flex-1 rounded-full border px-5 py-2.5 text-sm outline-none transition-colors focus-visible:border-accent",
             dark
               ? "border-ink-line bg-ink-soft text-chalk placeholder:text-chalk-muted"
-              : "border-border bg-background text-foreground placeholder:text-muted-light",
+              : "border-border bg-background text-foreground placeholder:text-muted",
           )}
         />
         {/* Honeypot: hidden from people, filled by bots. */}

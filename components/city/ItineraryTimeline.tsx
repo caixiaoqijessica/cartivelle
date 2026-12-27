@@ -43,7 +43,7 @@ export function ItineraryTimeline({ cityName, citySlug, days, trip }: ItineraryT
               const current = here.has(day.tripDay);
               const label = `Day ${day.tripDay}, ${formatDayShort(day.date)}: ${day.cityName}`;
               const dot = cn(
-                "label-mono flex h-7 w-7 items-center justify-center rounded-full border text-[0.62rem] tracking-normal transition-colors",
+                "label-mono flex h-7 w-7 items-center justify-center rounded-full border text-[0.7rem] tracking-normal transition-colors",
                 current
                   ? "border-accent-deep bg-accent-deep text-note"
                   : "border-muted-light/70 text-muted hover:border-accent hover:text-accent-deep"

@@ -532,7 +532,7 @@ export function CityRouteSection({
                           : current
                             ? "border-accent/70 bg-note shadow-md lg:-translate-x-2"
                             : "border-border/60 bg-background/60 hover:border-border hover:shadow-sm",
-                        ahead && !hovered && "opacity-55"
+                        ahead && !hovered && "opacity-80"
                       )}
                     >
                       <div className="flex gap-4">
@@ -552,7 +552,7 @@ export function CityRouteSection({
                             <p className="label-mono mb-1 text-accent-deep">{stop.when}</p>
                           )}
                           <p className="heading-display text-lg text-foreground">
-                            <span className="text-accent">{stop.order}.</span>{" "}
+                            <span className="text-accent-deep">{stop.order}.</span>{" "}
                             {stop.name}
                           </p>
                           {stop.note && (

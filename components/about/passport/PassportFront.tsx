@@ -45,14 +45,14 @@ export function PassportCover({ className }: { className?: string }) {
 
       <div className="relative">
         <p className="gold-foil font-mono text-[11px] tracking-[0.32em] uppercase">{ISSUER}</p>
-        <p className="gold-foil mt-1 font-mono text-[9px] tracking-[0.28em] uppercase">{ISSUER_FR}</p>
+        <p className="gold-foil mt-1 font-mono text-[11px] tracking-[0.28em] uppercase">{ISSUER_FR}</p>
       </div>
 
       <Crest gold className="relative w-[42%] max-w-[150px] drop-shadow-[0_1px_0_rgba(0,0,0,0.45)]" />
 
       <div className="relative">
         <p className="gold-foil heading-display text-[2.6rem] leading-none font-normal tracking-[0.22em] sm:text-5xl">PASSPORT</p>
-        <p className="gold-foil mt-2 font-mono text-[10px] tracking-[0.4em]">PASSEPORT</p>
+        <p className="gold-foil mt-2 font-mono text-[11px] tracking-[0.4em]">PASSEPORT</p>
       </div>
 
       <div className="relative flex flex-col items-center gap-3">
@@ -99,7 +99,7 @@ export function InsideCoverPage({ className, onClose }: { className?: string; on
           où la lumière est belle, et de lui réserver une place côté hublot.
         </p>
       </div>
-      <p className="mt-6 text-center font-mono text-[8.5px] leading-relaxed tracking-[0.14em] text-muted-light uppercase">
+      <p className="mt-6 text-center font-mono text-[11px] leading-relaxed tracking-[0.14em] text-muted uppercase">
         This passport remains the property of the Ministry.
         <br />
         Please do not fold the postcards.
@@ -132,7 +132,7 @@ function Field({
 }) {
   return (
     <div className={wide === "phone" ? "col-span-2 sm:col-span-1" : wide ? "col-span-2" : undefined}>
-      <dt className="font-mono text-[8.5px] tracking-[0.1em] text-muted-light uppercase">{label}</dt>
+      <dt className="font-mono text-[11px] leading-tight tracking-[0.08em] text-muted uppercase">{label}</dt>
       <dd
         className={cn(
           "mt-0.5 text-[12.5px] leading-snug font-semibold tracking-[0.05em] text-foreground uppercase sm:text-[13px]",
@@ -180,7 +180,7 @@ export function DataPage({
     <PassportPage side="right" title="Passport · Passeport" page={1} className={className}>
       <div ref={ref} onPointerMove={tilt} className="group/holo flex flex-1 flex-col">
         <div className="grid grid-cols-[38%_1fr] gap-4 sm:gap-5">
-          <div className="relative">
+          <div className="relative self-start">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[3px] bg-surface ring-1 ring-black/10">
               {portrait ? (
                 <Image
@@ -205,7 +205,7 @@ export function DataPage({
                 }}
               />
             </div>
-            <Seal className="absolute -right-5 -bottom-6 w-[52%] -rotate-12 opacity-80 mix-blend-multiply" />
+            <Seal className="absolute -right-1 -bottom-6 sm:-right-5 w-[52%] -rotate-12 opacity-80 mix-blend-multiply" />
           </div>
 
           <dl className="grid grid-cols-2 content-start gap-x-3 gap-y-2">
@@ -231,7 +231,7 @@ export function DataPage({
 
         <div className="mt-4 flex items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-[8.5px] tracking-[0.1em] text-muted-light uppercase">
+            <p className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
               Holder&rsquo;s signature / Signature du titulaire
             </p>
             <p className="font-script -mt-1 text-4xl leading-tight text-[#2f4a7a]">Jessica</p>
@@ -294,9 +294,9 @@ export function BoardingPassTab({ className }: { className?: string }) {
         className
       )}
     >
-      <p className="font-mono text-[8px] tracking-[0.2em] text-accent-deep">BOARDING PASS</p>
-      <p className="mt-1 font-mono text-[11px] font-medium tracking-[0.12em] text-foreground">HOME &rarr; ELSEWHERE</p>
-      <p className="font-mono text-[8px] tracking-[0.16em] text-muted">SEAT 1A · WINDOW</p>
+      <p className="font-mono text-[11px] leading-tight tracking-[0.2em] text-accent-deep">BOARDING PASS</p>
+      <p className="mt-0.5 font-mono text-[11px] leading-tight font-medium tracking-[0.12em] text-foreground">HOME &rarr; ELSEWHERE</p>
+      <p className="font-mono text-[11px] leading-tight tracking-[0.16em] text-muted">SEAT 1A · WINDOW</p>
     </div>
   );
 }

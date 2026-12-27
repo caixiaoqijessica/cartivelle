@@ -336,7 +336,7 @@ function DesktopBook({ pages, renderPage, tabs }: { pages: PageDef[]; renderPage
               className="absolute inset-y-[-10px] right-[-10px] left-1/2 rounded-r-[16px] shadow-[0_28px_50px_-26px_rgba(0,0,0,0.7)]"
               style={{ backgroundColor: COVER }}
             />
-            <BoardingPassTab className="absolute -top-16 right-14" />
+            <BoardingPassTab className="absolute -top-[4.25rem] right-14" />
             <PageEdges side="right" count={rightPages} />
             <PageEdges side="left" count={leftPages - 1} />
 
@@ -430,7 +430,7 @@ function DesktopBook({ pages, renderPage, tabs }: { pages: PageDef[]; renderPage
           {spread === 0 ? "Open" : "Next"}
         </FlipButton>
       </div>
-      <p className="font-hand mt-4 text-center text-base text-muted-light">
+      <p className="font-hand mt-4 text-center text-base text-muted">
         {spread === 0
           ? "click the cover to open"
           : "you can also turn the pages by their corners, or with the ← → keys"}
@@ -745,7 +745,7 @@ function PhoneBook({ pages, renderPage, tabs }: { pages: PageDef[]; renderPage: 
       <div className="-mx-6 mt-4 overflow-x-auto px-6 pb-1 [scrollbar-width:none]">
         <SectionTabs tabs={tabs} current={tabIndex} onPick={(t) => go(t.target)} className="w-max flex-nowrap" />
       </div>
-      <p className="font-hand mt-3 text-center text-base text-muted-light">or swipe the page</p>
+      <p className="font-hand mt-3 text-center text-base text-muted">or swipe the page</p>
     </div>
   );
 }
@@ -852,7 +852,7 @@ function SectionTabs({
           aria-current={i === current ? "page" : undefined}
           onClick={() => onPick(tab)}
           className={cn(
-            "rounded-full border px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] whitespace-nowrap uppercase transition-colors",
+            "rounded-full border px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] whitespace-nowrap uppercase transition-colors",
             i === current
               ? "border-transparent text-[#f3d98b]"
               : "border-ink/15 bg-note/70 text-muted hover:border-accent/40 hover:text-foreground"

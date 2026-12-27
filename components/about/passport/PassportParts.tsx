@@ -103,10 +103,10 @@ export function PassportPage({
       />
 
       <header className="relative flex items-baseline justify-between gap-3 border-b pb-2" style={{ borderColor: `${TEAL}33` }}>
-        <p className="font-mono text-[9.5px] tracking-[0.18em] uppercase" style={{ color: TEAL }}>
+        <p className="font-mono text-[11px] tracking-[0.1em] uppercase" style={{ color: TEAL }}>
           {title}
         </p>
-        <p className="font-mono text-[10px] tracking-[0.12em]" style={{ color: SERIAL_RED }}>
+        <p className="font-mono text-[11px] tracking-[0.12em]" style={{ color: SERIAL_RED }}>
           {PASSPORT_NO}
         </p>
       </header>
@@ -114,7 +114,7 @@ export function PassportPage({
       <div className="relative mt-4 flex flex-1 flex-col">{children}</div>
 
       {page !== undefined && (
-        <p className="relative mt-4 text-center font-mono text-[10px] text-muted-light">{page}</p>
+        <p className="relative mt-4 text-center font-mono text-[11px] text-muted">{page}</p>
       )}
 
       <span

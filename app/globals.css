@@ -14,7 +14,7 @@
   --color-muted-light: #9a917f;
   --color-accent: #c17f59;
   --color-accent-light: #d4a088;
-  --color-accent-deep: #9c5a37;
+  --color-accent-deep: #8a4c2c;
   --color-border: #ddd0b6;
   --color-surface: #ece1ca;
   --color-note: #fbf7ec;
@@ -304,14 +304,14 @@ body {
 }
 .route-stop[data-state="ahead"] {
   background: var(--color-note);
-  border: 1.5px dashed var(--color-accent);
-  color: var(--color-accent);
-  opacity: 0.75;
+  border: 1.5px dashed var(--color-accent-deep);
+  color: var(--color-accent-deep);
+  opacity: 0.85;
   transform: scale(0.8);
 }
 .route-stop[data-state="reached"],
 .route-stop[data-state="active"] {
-  background: var(--color-accent);
+  background: var(--color-accent-deep);
   border: 2px solid #fafaf8;
   color: #fafaf8;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
@@ -349,7 +349,7 @@ html[data-welcome-seen] .welcome-intro {
 }
 
 .leaflet-control-attribution {
-  background: color-mix(in srgb, var(--color-note) 85%, transparent) !important;
+  background: color-mix(in srgb, var(--color-note) 96%, transparent) !important;
 }
 
 .leaflet-popup-content-wrapper {

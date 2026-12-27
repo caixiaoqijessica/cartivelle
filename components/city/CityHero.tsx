@@ -105,7 +105,7 @@ export function CityHero({ city }: CityHeroProps) {
       </div>
 
       {city.heroCredit && (
-        <p className="label-mono absolute right-3 bottom-2 z-10 max-w-[calc(100%-1.5rem)] truncate text-[0.6rem] tracking-[0.08em] text-muted normal-case md:right-6">
+        <p className="label-mono absolute right-3 bottom-2 z-10 max-w-[calc(100%-1.5rem)] truncate text-[0.7rem] tracking-[0.08em] text-muted normal-case md:right-6">
           <a
             href={city.heroCredit.source}
             target="_blank"

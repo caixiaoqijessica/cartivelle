@@ -30,13 +30,13 @@ export function ProductCard({ product }: ProductCardProps) {
 
       <div className="flex flex-1 flex-col gap-3 p-5 md:p-6">
         <div className="flex flex-wrap gap-2">
-          <span className="rounded-full border border-border px-2.5 py-0.5 text-[10px] uppercase tracking-widest text-muted">
+          <span className="rounded-full border border-border px-2.5 py-0.5 text-[11px] uppercase tracking-widest text-muted">
             {product.category}
           </span>
           {product.tags.slice(0, 2).map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-background px-2.5 py-0.5 text-[10px] uppercase tracking-widest text-muted"
+              className="rounded-full bg-background px-2.5 py-0.5 text-[11px] uppercase tracking-widest text-muted"
             >
               {tag}
             </span>

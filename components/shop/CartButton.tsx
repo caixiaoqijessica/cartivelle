@@ -37,7 +37,7 @@ export function CartButton({ className }: { className?: string }) {
         <path d="M16 10a4 4 0 0 1-8 0" />
       </svg>
       {itemCount > 0 && (
-        <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-medium text-background">
+        <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent-deep px-1 text-[11px] font-medium text-background">
           {itemCount > 9 ? "9+" : itemCount}
         </span>
       )}
