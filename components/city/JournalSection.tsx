@@ -6,7 +6,7 @@ import { PenWipe } from "@/components/motion/PenWipe";
 import { Postmark } from "@/components/ui/Postmark";
 
 interface JournalSectionProps {
-  journal?: string;
+  journal: string;
   cityName: string;
   visitedDate?: string;
 }
@@ -16,28 +16,6 @@ export function JournalSection({
   cityName,
   visitedDate,
 }: JournalSectionProps) {
-  if (!journal) {
-    return (
-      <section className="section-padding">
-        <div className="container-narrow">
-          <SectionHeading title="Journal" subtitle={`Notes from ${cityName}`} />
-          <Reveal variant="rise" className="mx-auto max-w-3xl">
-            <div className="paper-shadow -rotate-[0.6deg]">
-              <div className="ruled-page torn-edge paper-grain py-12 pr-6 pl-16 md:py-16 md:pr-14 md:pl-20">
-                <p className="heading-display text-2xl leading-snug text-foreground md:text-3xl">
-                  Journal coming soon
-                </p>
-                <p className="font-hand mt-4 text-xl text-accent-deep">
-                  this page is still blank
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    );
-  }
-
   const paragraphs = journal.trim().split("\n\n");
   const date = visitedDate ? new Date(visitedDate) : null;
   // Dates are plain YYYY-MM-DD (parsed as UTC); read them back in UTC.

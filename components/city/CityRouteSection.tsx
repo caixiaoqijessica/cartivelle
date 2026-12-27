@@ -353,11 +353,14 @@ export function CityRouteSection({
   const last = Math.max(0, sortedStops.length - 1);
   const km = useMemo(() => routeLengthKm(sortedStops), [sortedStops]);
 
+  // Landmarks that aren't a route have nothing to draw, so they start complete.
+  const complete = reduce || !isRoute;
+
   // Route progress in stops (0 .. last). Desktop: follows the list as you scroll.
   // Mobile: draws itself once the map is on screen. Reduced motion: complete.
-  const progress = useMotionValue(reduce ? last : 0);
-  const [reachedIndex, setReachedIndex] = useState(reduce ? last : 0);
-  const scrollDriven = isDesktop && !reduce;
+  const progress = useMotionValue(complete ? last : 0);
+  const [reachedIndex, setReachedIndex] = useState(complete ? last : 0);
+  const scrollDriven = isDesktop && !complete;
 
   const { scrollYProgress } = useScroll({
     target: listRef,
@@ -373,7 +376,7 @@ export function CityRouteSection({
   const mapInView = useInView(mapWrapRef, { once: true, margin: "-20% 0px" });
 
   useEffect(() => {
-    if (reduce) {
+    if (complete) {
       progress.set(last);
       return;
     }
@@ -388,7 +391,7 @@ export function CityRouteSection({
       delay: 0.6,
     });
     return () => controls.stop();
-  }, [reduce, scrollDriven, mapInView, last, progress, scrollYProgress]);
+  }, [complete, scrollDriven, mapInView, last, progress, scrollYProgress]);
 
   const clearHideTimer = () => {
     if (hideTimer.current) {
@@ -506,7 +509,7 @@ export function CityRouteSection({
 
           <ol
             ref={listRef}
-            className="flex flex-col gap-3 lg:col-span-2 lg:gap-[12vh] lg:py-[14vh]"
+            className={cn("flex flex-col gap-3 lg:col-span-2", isRoute && "lg:gap-[6vh] lg:py-[8vh]")}
           >
             {sortedStops.map((stop, index) => {
               const hovered = activeStop?.id === stop.id;

@@ -7,6 +7,11 @@ export function firstSentence(text: string): string {
   return (match ? match[0] : trimmed.split("\n")[0]).trim();
 }
 
+/** The journal after its first sentence, which the page already shows as the big statement. */
+export function afterFirstSentence(text: string): string {
+  return text.trim().slice(firstSentence(text).length).trim();
+}
+
 /** "51.11°N 17.03°E" */
 export function formatCoords(lat: number, lng: number): string {
   const ns = lat >= 0 ? "N" : "S";

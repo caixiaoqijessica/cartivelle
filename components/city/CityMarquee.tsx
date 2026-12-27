@@ -108,7 +108,7 @@ interface CityMarqueeProps {
 
 /**
  * Two huge rows of the city's name, country and date sliding in opposite
- * directions, with a taped postcard tucked between them that tilts as you scroll.
+ * directions, with a taped postcard lying over them that tilts as you scroll.
  */
 export function CityMarquee({
   name,
@@ -125,13 +125,13 @@ export function CityMarquee({
     offset: ["start end", "end start"],
   });
   const rotate = useTransform(scrollYProgress, [0, 1], [-11, 7]);
-  const y = useTransform(scrollYProgress, [0, 1], [70, -70]);
+  const y = useTransform(scrollYProgress, [0, 1], [30, -30]);
 
   return (
     <section
       ref={ref}
       aria-label={`${name}, ${country}, ${visited}`}
-      className="relative overflow-hidden py-28 md:py-40"
+      className="relative overflow-hidden py-24"
     >
       <div className="heading-display relative flex flex-col gap-[4vw] text-[17vw] leading-[0.9] text-foreground md:text-[11vw]">
         <MarqueeRow
@@ -140,23 +140,23 @@ export function CityMarquee({
           phrases={[{ text: name }, { text: country, outline: true }]}
         />
 
-        {/* the postcard sits between the rows: in front of the first, behind the second */}
+        {/* the postcard lies over both rows, so its caption stays readable */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
           <motion.div
             style={reduce ? { rotate: -4 } : { rotate, y }}
-            className="paper-shadow relative w-[52vw] max-w-[340px] md:w-[26vw]"
+            className="paper-shadow relative w-[46vw] max-w-[250px]"
           >
-            <div className="bg-note p-2.5 pb-10 md:p-3 md:pb-12">
+            <div className="bg-note p-2.5 md:p-3">
               <div className="relative aspect-[4/5] overflow-hidden">
                 <Image
                   src={postcard.url}
                   alt={postcard.alt}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 52vw, 340px"
+                  sizes="(max-width: 768px) 46vw, 250px"
                 />
               </div>
-              <p className="font-hand absolute bottom-2.5 left-4 text-lg text-accent-deep md:bottom-3 md:text-xl">
+              <p className="font-hand px-1 pt-2.5 text-lg leading-tight tracking-normal text-accent-deep md:text-xl">
                 greetings from {name}
               </p>
             </div>
@@ -170,7 +170,6 @@ export function CityMarquee({
         <MarqueeRow
           active={near}
           baseVelocity={2.2}
-          className="relative z-20"
           phrases={[{ text: visited, outline: true }, { text: coords }]}
         />
       </div>

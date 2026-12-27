@@ -8,7 +8,7 @@ import {
 } from "@/lib/data";
 import { UK_TRIP, ukOpen2026, ukTripItinerary } from "@/data/uk-trip-2026";
 import { formatDate } from "@/lib/utils";
-import { firstSentence, formatCoords } from "@/lib/story";
+import { afterFirstSentence, firstSentence, formatCoords } from "@/lib/story";
 import { CityStory, ToneSection } from "@/components/city/CityStory";
 import { CityHero } from "@/components/city/CityHero";
 import { CityMarquee } from "@/components/city/CityMarquee";
@@ -73,6 +73,9 @@ export default async function CityPage({ params }: CityPageProps) {
     ? { url: postcardImage.url, alt: postcardImage.alt }
     : { url: city.heroImage, alt: `${city.name}, ${city.country}` };
 
+  // The first sentence is the big statement, so the journal picks up after it.
+  const journal = city.journal && afterFirstSentence(city.journal);
+
   // Next stop follows the atlas order and wraps around.
   const cities = getCities();
   const next = cities[(cities.findIndex((c) => c.slug === slug) + 1) % cities.length];
@@ -90,13 +93,16 @@ export default async function CityPage({ params }: CityPageProps) {
     <CityStory>
       <ToneSection tone="paper">
         <CityHero city={city} />
-        <CityMarquee
-          name={city.name}
-          country={city.country}
-          visited={city.visitedDate ? formatDate(city.visitedDate) : "journal coming soon"}
-          coords={formatCoords(city.lat, city.lng)}
-          postcard={postcard}
-        />
+        {/* With nothing of its own yet, the marquee would only repeat the hero photo. */}
+        {(city.journal || postcardImage) && (
+          <CityMarquee
+            name={city.name}
+            country={city.country}
+            visited={city.visitedDate ? formatDate(city.visitedDate) : "journal coming soon"}
+            coords={formatCoords(city.lat, city.lng)}
+            postcard={postcard}
+          />
+        )}
         {city.journal && <CityStatement text={firstSentence(city.journal)} />}
       </ToneSection>
 
@@ -137,11 +143,9 @@ export default async function CityPage({ params }: CityPageProps) {
       )}
 
       <ToneSection tone="paper">
-        <JournalSection
-          journal={city.journal}
-          cityName={city.name}
-          visitedDate={city.visitedDate}
-        />
+        {journal && (
+          <JournalSection journal={journal} cityName={city.name} visitedDate={city.visitedDate} />
+        )}
         <CityShopShelf cityName={city.name} products={getArtProductsForCity(slug)} />
         <EmailSignup />
         <NextStop
