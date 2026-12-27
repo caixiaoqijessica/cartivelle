@@ -21,10 +21,7 @@ export function GalleryFilters({
 }: GalleryFiltersProps) {
   return (
     <div className="space-y-6">
-      <div>
-        <p className="mb-3 text-xs tracking-widest text-muted uppercase">
-          City
-        </p>
+      <div role="group" aria-label="Place">
         <div className="flex flex-wrap gap-2">
           <FilterPill
             label="All"
@@ -43,10 +40,7 @@ export function GalleryFilters({
       </div>
 
       {years.length > 1 && (
-        <div>
-          <p className="mb-3 text-xs tracking-widest text-muted uppercase">
-            Year
-          </p>
+        <div role="group" aria-label="Year">
           <div className="flex flex-wrap gap-2">
             <FilterPill
               label="All"
@@ -81,8 +75,9 @@ function FilterPill({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={cn(
-        "rounded-full border px-4 py-1.5 text-sm tracking-wide transition-all duration-300",
+        "font-hand min-h-11 rounded-full border px-5 text-xl transition-colors duration-300",
         active
           ? "border-accent bg-accent/10 text-foreground"
           : "border-border text-muted hover:border-accent/40 hover:text-foreground"

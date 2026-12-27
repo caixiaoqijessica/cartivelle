@@ -8,6 +8,8 @@ import { ease } from "@/lib/motion";
 
 interface LightboxProps {
   images: GalleryImage[];
+  /** Place names by slug. */
+  cityNames: Record<string, string>;
   currentIndex: number;
   onClose: () => void;
   onNavigate: (index: number) => void;
@@ -15,11 +17,13 @@ interface LightboxProps {
 
 export function Lightbox({
   images,
+  cityNames,
   currentIndex,
   onClose,
   onNavigate,
 }: LightboxProps) {
   const image = images[currentIndex];
+  const place = image && (cityNames[image.citySlug] ?? image.citySlug);
   const hasPrev = currentIndex > 0;
   const hasNext = currentIndex < images.length - 1;
 
@@ -80,7 +84,7 @@ export function Lightbox({
               e.stopPropagation();
               handlePrev();
             }}
-            className="absolute left-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-background/10 text-background transition-colors hover:bg-background/20 md:left-8"
+            className="absolute left-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-foreground/50 text-background transition-colors hover:bg-foreground/70 md:left-8"
             aria-label="Previous image"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -96,7 +100,7 @@ export function Lightbox({
               e.stopPropagation();
               handleNext();
             }}
-            className="absolute right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-background/10 text-background transition-colors hover:bg-background/20 md:right-8"
+            className="absolute right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-foreground/50 text-background transition-colors hover:bg-foreground/70 md:right-8"
             aria-label="Next image"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -111,14 +115,14 @@ export function Lightbox({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.35, ease }}
-          className="relative mx-4 max-h-[85vh] max-w-5xl"
+          className="relative mx-4 max-w-5xl"
           onClick={(e) => e.stopPropagation()}
         >
           <div
             className="relative overflow-hidden rounded-lg"
             style={{
               aspectRatio: image.aspectRatio,
-              maxHeight: "85vh",
+              maxHeight: "80vh",
               width: "min(90vw, 900px)",
             }}
           >
@@ -133,9 +137,9 @@ export function Lightbox({
           </div>
           <div className="mt-4 text-center">
             <p className="text-sm text-background/90">{image.alt}</p>
-            <p className="mt-1 text-xs tracking-wide text-background/60 capitalize">
-              {image.type} · {image.citySlug} · {image.year}
-            </p>
+            {!image.alt.includes(place) && (
+              <p className="font-hand mt-1 text-lg text-background/80">{place}</p>
+            )}
           </div>
         </motion.div>
       </motion.div>
