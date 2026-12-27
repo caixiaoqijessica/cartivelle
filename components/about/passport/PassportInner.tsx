@@ -150,7 +150,7 @@ export function CustomsPage({ page, etsy, className }: { page: number; etsy?: Co
               .
             </>
           ) : (
-            "March 2027: postcard sets, cards and prints in the shop."
+            "March 2027: a set of five postcards in the shop."
           )}{" "}
           Commissions by request.
         </FormRow>

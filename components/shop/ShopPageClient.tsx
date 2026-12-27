@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import type { Product } from "@/lib/types";
 import { ProductGrid } from "@/components/shop/ProductGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Stamp, type StampIconName } from "@/components/ui/StampIcons";
+import { PostcardFan } from "@/components/shop/PostcardFan";
+import { isPostcardSetOnSale, postcardSet } from "@/data/postcard-set";
 import { CommissionButton } from "@/components/contact/CommissionButton";
 import { EmailSignup } from "@/components/signup/EmailSignup";
 import { fadeInUp } from "@/lib/motion";
@@ -14,12 +14,11 @@ interface ShopPageClientProps {
   products: Product[];
 }
 
-/** What the shop will sell when it opens. */
-const COMING: { icon: StampIconName; title: string; note: string }[] = [
-  { icon: "plane", title: "Postcard sets", note: "Painted on the trips in this atlas, starting with the UK" },
-  { icon: "brush", title: "Greeting cards", note: "Blank inside, for writing to someone far away" },
-  { icon: "mountain", title: "Prints", note: "Favourite places, printed large enough to frame" },
-  { icon: "palette", title: "Printable postcards", note: "Download, print at home and post" },
+/** What comes after the first set. */
+const LATER = [
+  { title: "Printable postcards", note: "Download one, print it at home and post it." },
+  { title: "Greeting cards", note: "Blank inside, for a longer letter." },
+  { title: "Prints", note: "Favourite places, large enough to frame." },
 ];
 
 export function ShopPageClient({ products }: ShopPageClientProps) {
@@ -38,52 +37,67 @@ export function ShopPageClient({ products }: ShopPageClientProps) {
     );
   }
 
+  const onSale = isPostcardSetOnSale(postcardSet);
+
   return (
     <div className="pt-16">
-      <section className="section-padding">
-        <div className="container-narrow">
-          <motion.div {...fadeInUp}>
-            <SectionHeading title="Shop" subtitle="Opening March 2027" align="center" />
+      <section className="overflow-x-clip pt-20 pb-20 md:pt-32 md:pb-28">
+        <div className="container-narrow grid items-center gap-14 md:grid-cols-2 md:gap-20">
+          <motion.div {...fadeInUp} className="pt-8 md:order-2 md:pt-0">
+            <PostcardFan images={postcardSet.images} />
           </motion.div>
 
-          <motion.p
-            {...fadeInUp}
-            className="mx-auto mb-12 max-w-2xl text-center text-sm leading-relaxed text-muted md:text-base"
-          >
-            The first postcard sets are still on the drawing board. They&rsquo;ll go on sale here in
-            March 2027, painted from the places in this atlas.
-          </motion.p>
-
-          <motion.ul
-            {...fadeInUp}
-            className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {COMING.map((item, i) => (
-              <li
-                key={item.title}
-                className="flex flex-col items-center border border-border bg-note px-5 pt-6 pb-7 text-center shadow-sm"
-                style={{ rotate: `${i % 2 === 0 ? -0.8 : 0.8}deg` }}
-              >
-                <Stamp name={item.icon} className="w-16 text-accent" />
-                <h2 className="heading-display mt-4 text-2xl text-foreground">{item.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.note}</p>
-              </li>
-            ))}
-          </motion.ul>
-
-          <motion.div {...fadeInUp} className="mt-16 flex flex-col items-center gap-4 text-center">
-            <p className="font-hand text-2xl text-accent-deep">can&rsquo;t wait until March?</p>
-            <p className="max-w-md text-sm leading-relaxed text-muted">
-              Commissions are open: a home, a café, a wedding venue or a city that matters to you.
+          <div>
+            <h1 className="heading-display text-5xl text-foreground md:text-6xl">
+              Five postcards from the atlas
+            </h1>
+            <p className="mt-6 max-w-md leading-relaxed text-muted">
+              The first set from the shop: five watercolours of places in this atlas, printed as
+              A6 cards you can post or keep.
             </p>
-            <CommissionButton />
-            <Link
-              href="/gallery"
-              className="font-hand mt-2 text-xl text-muted transition-colors hover:text-accent"
-            >
-              or wander the gallery &rarr;
-            </Link>
-          </motion.div>
+            {onSale ? (
+              <div className="mt-8 flex flex-wrap items-center gap-6">
+                <p className="heading-display text-4xl text-foreground">{postcardSet.price}</p>
+                <a
+                  href={postcardSet.buyUrl}
+                  className="rounded-full bg-accent-deep px-7 py-3 text-note transition-colors hover:bg-foreground"
+                >
+                  Buy the set
+                </a>
+              </div>
+            ) : (
+              <p className="font-hand mt-8 text-3xl text-accent-deep">On sale in March 2027</p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-kraft/40 py-16 md:py-20">
+        <div className="container-narrow grid gap-14 md:grid-cols-2 md:gap-20">
+          <div>
+            <h2 className="heading-display text-3xl text-foreground md:text-4xl">
+              Have a place painted
+            </h2>
+            <p className="mt-4 max-w-md leading-relaxed text-muted">
+              Commissions are open now: a home, a café, a wedding venue or a city that matters to
+              you.
+            </p>
+            <CommissionButton className="mt-7" />
+          </div>
+
+          <div>
+            <h2 className="heading-display text-3xl text-foreground md:text-4xl">
+              Later in the shop
+            </h2>
+            <dl className="mt-4">
+              {LATER.map((item) => (
+                <div key={item.title} className="border-b border-accent/25 py-3 last:border-0">
+                  <dt className="font-hand text-xl text-accent-deep">{item.title}</dt>
+                  <dd className="text-sm leading-relaxed text-muted">{item.note}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 

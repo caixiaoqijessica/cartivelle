@@ -106,8 +106,8 @@ site: check whether they're your words.
 | Every page | Footer line: "Artwork by Jessica · Photo credits on each city page" | Written by Claude | 🟡 |
 | About | Instagram "@jjessycac", linked to the profile. Confirmed by Jessica on 27 December 2026 | Yours | ✅ |
 | About and Shop | Commission note ("a place you'd like painted?") and the pre-filled commission email: subject and questions | Written by Claude | 🟡 |
-| About | Passport "Available from": "March 2027: postcard sets, cards and prints in the shop. Commissions by request." | Written by Claude, from your plan | 🟡 |
-| Shop | "Opening March 2027" page: intro, the four things coming (postcard sets, greeting cards, prints, printable postcards) and their notes | Written by Claude, from your plan | 🟡 |
+| About | Passport "Available from": "March 2027: a set of five postcards in the shop. Commissions by request." | Written by Claude, from your plan | 🟡 |
+| Shop | "Five postcards from the atlas" page: the first set, the drawn postcard and its message, commissions, and what comes later | Written and drawn by Claude, from your plan | 🟡 |
 | Shop | Products for sale | None yet. The two placeholder products and their random photos were removed | — |
 
 ## Keeping this up to date
