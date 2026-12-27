@@ -1,7 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { ease } from "@/lib/motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { PenWipe } from "@/components/motion/PenWipe";
@@ -13,15 +11,11 @@ interface JournalSectionProps {
   visitedDate?: string;
 }
 
-const PULL_QUOTE = "Every city leaves a color on the palette.";
-
 export function JournalSection({
   journal,
   cityName,
   visitedDate,
 }: JournalSectionProps) {
-  const reduce = useReducedMotion();
-
   if (!journal) {
     return (
       <section className="section-padding">
@@ -74,21 +68,6 @@ export function JournalSection({
 
           <div className="paper-shadow -rotate-[0.6deg]">
             <div className="ruled-page torn-edge paper-grain py-12 pr-6 pl-16 md:py-16 md:pr-14 md:pl-20">
-              <blockquote className="heading-display mb-10 text-2xl leading-snug text-foreground md:text-3xl">
-                <span className="relative inline">
-                  {/* highlighter swipe */}
-                  <motion.span
-                    aria-hidden
-                    className="absolute inset-x-[-0.15em] bottom-[0.08em] h-[0.5em] origin-left rounded-sm bg-accent/30"
-                    initial={reduce ? false : { scaleX: 0 }}
-                    whileInView={reduce ? undefined : { scaleX: 1 }}
-                    viewport={{ once: true, margin: "-80px" }}
-                    transition={{ duration: 0.9, ease, delay: 0.3 }}
-                  />
-                  <span className="relative">{PULL_QUOTE}</span>
-                </span>
-              </blockquote>
-
               <div className="prose-journal text-foreground/80">
                 {paragraphs.map((paragraph, index) => (
                   <Reveal key={index} variant="rise" delay={index * 0.12}>

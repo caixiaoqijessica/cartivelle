@@ -96,7 +96,6 @@ site: check whether they're your words.
 | Home | "Welcome to Jessica's digital atlas" | Your words | ✅ |
 | Home | Space doodles and their notes (planets, UFO and Three-Body joke, rocket, satellite, black hole and Interstellar joke) | Drawn and written by Claude, from your ideas | 🟡 |
 | City pages | Big statement line under the hero | The first sentence of that page's journal. Not shown where there's no journal | Same as the journal |
-| City pages | Journal pull quote "Every city leaves a color on the palette." (the same on every page with a journal) | Placeholder from the original build | ⬜ |
 | City pages | Hero photo credits | Wikimedia Commons; the licences require the credit line | 🌐 |
 | City pages | Route map tiles | OpenStreetMap contributors, credited on the map | 🌐 |
 | London | UK Open section: final 13–1, semi-final, prize fund, player count | Facts and results from the World Nineball Tour, linked. Scoreboard, balls and table drawing are original | 🌐 |
@@ -105,7 +104,7 @@ site: check whether they're your words.
 | About | Contact email, jessica2013jy36@gmail.com. Added to the page after it loads, so simple scrapers don't find it. The placeholder email and the fake Etsy shop link were removed | Yours | ✅ |
 | About | Passport portrait: a sketch of a traveller in a sun hat, until there's a photo of you. The random stand-in photo was removed | Drawn by Claude | ⬜ |
 | Every page | Footer line: "Artwork by Jessica · Photo credits on each city page" | Written by Claude | 🟡 |
-| About | Instagram "@jjessycac". The link goes to the Instagram home page, not a profile | From the original build | ❔ |
+| About | Instagram "@jjessycac", linked to the profile. Confirmed by Jessica on 27 December 2026 | Yours | ✅ |
 | About and Shop | Commission note ("a place you'd like painted?") and the pre-filled commission email: subject and questions | Written by Claude | 🟡 |
 | About | Passport "Available from": "March 2027: postcard sets, cards and prints in the shop. Commissions by request." | Written by Claude, from your plan | 🟡 |
 | Shop | "Opening March 2027" page: intro, the four things coming (postcard sets, greeting cards, prints, printable postcards) and their notes | Written by Claude, from your plan | 🟡 |

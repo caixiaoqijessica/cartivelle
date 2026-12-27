@@ -9,9 +9,9 @@ import type { PassportEntry } from "@/components/about/passport/passport-data";
 import { CommissionButton } from "@/components/contact/CommissionButton";
 import { useContactEmail } from "@/lib/contact";
 
-// TODO: link the Instagram profile itself, and add Etsy once the shop exists.
+// TODO: add Etsy if a shop opens there.
 const otherLinks: ContactLink[] = [
-  { label: "Instagram", href: "https://instagram.com", handle: "@jjessycac" },
+  { label: "Instagram", href: "https://www.instagram.com/jjessycac/", handle: "@jjessycac" },
 ];
 
 // TODO: Jessica's own photo, e.g. "/portrait.webp" in public/. A sketch shows until then.
