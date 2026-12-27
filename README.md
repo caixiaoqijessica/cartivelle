@@ -36,7 +36,7 @@ Pushing to `main` updates the live site.
 
 | Route | What it is |
 |-------|------------|
-| `/` | The globe, with a pin for each place, and an index of places by country |
+| `/` | The globe, with a pin for each place |
 | `/city/[slug]` | A place: map, journal, and its itinerary and gallery where there are any |
 | `/gallery` | All photos, with a filter by place and a full-screen view |
 | `/shop` | "Opening March 2027", and how to commission a painting |

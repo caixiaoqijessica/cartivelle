@@ -29,7 +29,7 @@ interface HomeGlobeProps {
   previews: CityPreview[];
 }
 
-/** The globe in a night sky: welcome intro first, then explore. The index of places follows it. */
+/** The home page is just the globe in a night sky: welcome intro first, then explore. */
 export function HomeGlobe({ previews }: HomeGlobeProps) {
   const [started, setStarted] = useState(false);
   const start = useCallback(() => setStarted(true), []);
@@ -96,17 +96,6 @@ export function HomeGlobe({ previews }: HomeGlobeProps) {
           />
         </Suspense>
       </div>
-
-      {/* The globe takes every drag and scroll, so this is also the way down the page on a phone. */}
-      <a
-        href="#places"
-        className={cn(
-          "font-hand absolute bottom-6 left-1/2 z-10 flex min-h-11 -translate-x-1/2 items-center bg-note px-5 text-xl whitespace-nowrap text-accent-deep shadow-md transition-opacity duration-500 hover:text-foreground",
-          started ? "opacity-100" : "invisible opacity-0"
-        )}
-      >
-        See all {previews.length} places
-      </a>
 
       <PlanetNote note={planetNote} onClose={closeNote} />
 
