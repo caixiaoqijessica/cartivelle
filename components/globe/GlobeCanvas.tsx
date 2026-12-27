@@ -10,7 +10,7 @@ import { GlobeSkeleton } from "@/components/ui/Skeleton";
 import { GlobeFallback } from "./GlobeFallback";
 import { MarkerPreviewCard } from "./MarkerPreviewCard";
 import type { MarkerHoverState } from "./GlobeMarker";
-import { GLOBE_CAMERA_DISTANCE, GLOBE_FOV, type GlobeView } from "./globe-view";
+import { GLOBE_FOV, OPENING_CAMERA, type GlobeView } from "./globe-view";
 import { useCityTransition } from "@/components/transition/PageTransitionProvider";
 
 /** How long a pin's card waits after the pointer leaves before closing. */
@@ -139,7 +139,7 @@ export function GlobeCanvas({
         }}
       >
         <Canvas
-          camera={{ position: [0, 0, GLOBE_CAMERA_DISTANCE], fov: GLOBE_FOV }}
+          camera={{ position: OPENING_CAMERA, fov: GLOBE_FOV }}
           dpr={[1, 1.5]}
           gl={{ antialias: true, alpha: true }}
           style={{ background: "transparent" }}

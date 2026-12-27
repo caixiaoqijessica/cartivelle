@@ -7,13 +7,18 @@ import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { CityPreview } from "@/lib/types";
 import { latLngToVector3 } from "@/lib/geo";
-import { easeInOutCubic, easeOutBack, easeOutCubic } from "@/lib/easing";
+import { easeInOutCubic, easeOutBack } from "@/lib/easing";
 import { GlobeMarker, type MarkerHoverState } from "./GlobeMarker";
-import { GLOBE_CAMERA_DISTANCE, type GlobeView } from "./globe-view";
+import { GLOBE_CAMERA_DISTANCE, OPENING_LNG, type GlobeView } from "./globe-view";
 
-const SPIN_SPEED = 0.08;
+/** Idle drift, in radians a second: slow enough that Europe stays in view for a while. */
+const SPIN_SPEED = 0.03;
 /** Globe grows and spins in over this many seconds once the welcome is gone. */
 const INTRO_DURATION = 1.8;
+/** How far the globe spins in during the intro, in radians. */
+const INTRO_TURN = 1.17;
+/** Turned back by the intro's spin, so the globe settles on the opening longitude. */
+const START_ROTATION = -((OPENING_LNG + 90) * Math.PI) / 180 - INTRO_TURN;
 /** First pin drops this long after the intro starts; the rest follow. */
 const PIN_DROP_START = 0.7;
 const PIN_DROP_STAGGER = 0.035;
@@ -33,6 +38,15 @@ function pickEarthMap(maxTextureSize: number): string {
   return maxTextureSize >= 8192 && largeScreen
     ? "/world-map-8k.webp"
     : "/world-map-4k.webp";
+}
+
+function introProgress(since: number): number {
+  return Math.min(1, Math.max(0, since / INTRO_DURATION));
+}
+
+/** Fast at first, then eases away to the idle drift. */
+function spinEase(t: number): number {
+  return 1 - (1 - t) ** 4;
 }
 
 interface FlyState {
@@ -143,10 +157,11 @@ export function GlobeScene({
     if (started && introStartRef.current === null) introStartRef.current = now;
     const since =
       introStartRef.current === null ? -1 : now - introStartRef.current;
+    const previousIntro = introProgress(introTimeRef.current);
     introTimeRef.current = since;
 
     // Intro: grow from a smaller globe with a little overshoot.
-    const intro = since < 0 ? 0 : Math.min(1, since / INTRO_DURATION);
+    const intro = introProgress(since);
     group.visible = since >= 0;
     group.scale.setScalar(0.55 + 0.45 * easeOutBack(intro, 1.2));
 
@@ -165,10 +180,11 @@ export function GlobeScene({
       return;
     }
 
-    if (!markerHoveredRef.current && !holdRef?.current) {
-      // Extra spin at the start of the intro that eases away to the idle drift.
-      const introSpin = since < 0 ? 0 : (1 - easeOutCubic(intro)) * 2.6;
-      group.rotation.y += delta * (SPIN_SPEED + introSpin);
+    if (since >= 0 && !markerHoveredRef.current && !holdRef?.current) {
+      // The intro's spin follows the clock, not the frames, so a slow frame while the map
+      // loads can't carry the globe past its opening view.
+      const spunIn = INTRO_TURN * (spinEase(intro) - spinEase(previousIntro));
+      group.rotation.y += Math.min(delta, 0.1) * SPIN_SPEED + spunIn;
     }
   });
 
@@ -202,7 +218,7 @@ export function GlobeScene({
       <directionalLight position={[5, 3, 5]} intensity={0.8} />
       <hemisphereLight args={["#ffffff", "#ffffff", 0.5]} />
 
-      <group ref={groupRef} rotation={[0, Math.PI, 0]} visible={false}>
+      <group ref={groupRef} rotation={[0, START_ROTATION, 0]} visible={false}>
         {/* The globe swallows pointer events so pins on the far side can't be hovered through it. */}
         <mesh
           onPointerOver={(e) => e.stopPropagation()}
