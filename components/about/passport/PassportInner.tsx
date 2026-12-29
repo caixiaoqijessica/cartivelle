@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ContactLink } from "@/components/about/PostcardChecklist";
+import { COMMISSIONS_OPEN } from "@/data/commissions";
 import { PassportPage, UvInk } from "./PassportParts";
 import { OBSERVATIONS, OFFICER_BLUE, SERIAL_RED, UV } from "./passport-data";
 
@@ -152,7 +153,7 @@ export function CustomsPage({ page, etsy, className }: { page: number; etsy?: Co
           ) : (
             "March 2027: a set of five postcards in the shop."
           )}{" "}
-          Commissions by request.
+          {COMMISSIONS_OPEN ? "Commissions by request." : "Commissions from March 2027."}
         </FormRow>
       </div>
 

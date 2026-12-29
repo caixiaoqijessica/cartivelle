@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { COMMISSIONS_OPEN } from "@/data/commissions";
 import { fadeInUp } from "@/lib/motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PostcardChecklist, type ContactLink } from "@/components/about/PostcardChecklist";
 import { PassportBook } from "@/components/about/passport/PassportBook";
 import type { PassportEntry } from "@/components/about/passport/passport-data";
-import { CommissionButton } from "@/components/contact/CommissionButton";
 import { useContactEmail } from "@/lib/contact";
 
 // TODO: add Etsy if a shop opens there.
@@ -47,10 +48,17 @@ export function AboutContent({ entries }: { entries: PassportEntry[] }) {
           <motion.div {...fadeInUp} className="mt-16 flex flex-col items-center gap-4 text-center">
             <p className="font-hand text-2xl text-accent-deep">a place you&rsquo;d like painted?</p>
             <p className="max-w-md text-sm leading-relaxed text-muted">
-              Homes, cafés, wedding venues or a city that means something to you. Tell me the
-              place, the size and when you need it.
+              Homes, cafés, wedding venues or a city that means something to you.{" "}
+              {COMMISSIONS_OPEN
+                ? "Tell me the place, the size and when you need it."
+                : "Commissions open in March 2027."}
             </p>
-            <CommissionButton />
+            <Link
+              href="/commissions"
+              className="inline-flex min-h-11 items-center rounded-full border border-accent px-6 py-3 text-sm tracking-wide text-foreground transition-colors hover:bg-accent/10"
+            >
+              {COMMISSIONS_OPEN ? "See sizes and prices" : "Tell me what you'd like"}
+            </Link>
           </motion.div>
         </div>
       </section>

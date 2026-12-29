@@ -40,6 +40,7 @@ Pushing to `main` updates the live site.
 | `/city/[slug]` | A place: map, journal, and its itinerary and gallery where there are any |
 | `/gallery` | All photos, with a filter by place and a full-screen view |
 | `/shop` | "Opening March 2027", and how to commission a painting |
+| `/commissions` | What can be commissioned, and an interest form until `COMMISSIONS_OPEN` in `data/commissions.ts` is on |
 | `/about` | The passport, and ways to get in touch |
 | `/checkout` | Closed: sends visitors to `/shop` |
 | `/api/subscribe` | Email sign-up. Not connected to an email service yet |

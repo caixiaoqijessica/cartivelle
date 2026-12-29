@@ -1,13 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import type { Product } from "@/lib/types";
 import { ProductGrid } from "@/components/shop/ProductGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PostcardFan } from "@/components/shop/PostcardFan";
 import { isPostcardSetOnSale, postcardSet } from "@/data/postcard-set";
-import { CommissionButton } from "@/components/contact/CommissionButton";
 import { EmailSignup } from "@/components/signup/EmailSignup";
+import { COMMISSIONS_OPEN } from "@/data/commissions";
 import { fadeInUp } from "@/lib/motion";
 
 interface ShopPageClientProps {
@@ -79,10 +80,15 @@ export function ShopPageClient({ products }: ShopPageClientProps) {
               Have a place painted
             </h2>
             <p className="mt-4 max-w-md leading-relaxed text-muted">
-              Commissions are open now: a home, a café, a wedding venue or a city that matters to
-              you.
+              A home, a café, a wedding venue or a city that matters to you.{" "}
+              {COMMISSIONS_OPEN ? "Commissions are open now." : "Commissions open in March 2027."}
             </p>
-            <CommissionButton className="mt-7" />
+            <Link
+              href="/commissions"
+              className="mt-7 inline-flex min-h-11 items-center rounded-full border border-accent px-6 py-3 text-sm tracking-wide text-foreground transition-colors hover:bg-accent/10"
+            >
+              {COMMISSIONS_OPEN ? "See sizes and prices" : "Tell me what you'd like"}
+            </Link>
           </div>
 
           <div>

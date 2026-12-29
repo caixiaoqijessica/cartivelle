@@ -33,6 +33,7 @@ const COMMISSION_BODY = [
 ].join("\n");
 
 /** A mailto link that opens an email with the commission questions filled in. */
-export function commissionMailto(email: string): string {
-  return `mailto:${email}?subject=${encodeURIComponent(COMMISSION_SUBJECT)}&body=${encodeURIComponent(COMMISSION_BODY)}`;
+export function commissionMailto(email: string, about?: string): string {
+  const subject = about ? `${COMMISSION_SUBJECT}: ${about}` : COMMISSION_SUBJECT;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(COMMISSION_BODY)}`;
 }
