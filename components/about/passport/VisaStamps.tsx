@@ -3,13 +3,14 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { Ball, Cat, CatAlley, MiddleSun, Tulle, WhitePaint } from "./EasterEggs";
 import { PassportPage, UvInk } from "./PassportParts";
 import {
   CONSTELLATIONS,
   STAMP_CAPTIONS,
   STAMP_INKS,
   UV,
-  VISA_UV_NOTES,
+  VISA_PAINT_NOTES,
   spokenDate,
   stampDate,
   type PassportEntry,
@@ -31,6 +32,19 @@ const SLOTS = [
 ];
 
 export const STAMPS_PER_PAGE = SLOTS.length;
+
+/** The middle of the passport's eleven numbered pages. */
+const MIDDLE_PAGE = 6;
+
+/** Where each visa page hides its pool ball, clear of the page corners. */
+const BALL_SPOT = [
+  "bottom-0 left-[12%]",
+  "bottom-0 left-0",
+  "right-0 bottom-0",
+  "right-[16%] bottom-0",
+  "right-0 bottom-[16%]",
+  "bottom-0 left-0",
+];
 
 /** The stamp area is 3:4; route drawings use these units. */
 const AREA_W = 300;
@@ -88,6 +102,7 @@ export function VisaPage({
   const reduce = !!useReducedMotion();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   // Once stamped, a page stays stamped, even while it is being turned away.
+  const paint = VISA_PAINT_NOTES[noteIndex];
   const [stamped, setStamped] = useState(active);
   if (active && !stamped) setStamped(true);
 
@@ -105,16 +120,19 @@ export function VisaPage({
           />
         ))}
         <RouteConstellation entries={entries} page={page} name={noteIndex} start={routeStart} end={routeEnd} />
+        {page === MIDDLE_PAGE && <MiddleSun />}
         {routeEnd && <RefusedVisa nextSlot={entries.length} />}
         {entries.length === 0 && (
-          <p className="font-hand absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-2xl text-muted">
-            Space for the next adventure.
-          </p>
+          <CatAlley>
+            <p className="font-hand absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-2xl text-muted">
+              Space for the next adventure.
+            </p>
+          </CatAlley>
         )}
       </motion.div>
-      <UvInk className="absolute inset-x-0 bottom-0 text-center" color={noteIndex % 2 ? UV.cyan : UV.green}>
-        <span className="font-hand text-lg">{VISA_UV_NOTES[noteIndex % VISA_UV_NOTES.length]}</span>
-      </UvInk>
+      {paint && <WhitePaint className="bottom-0 left-1/2 -translate-x-1/2 text-xl whitespace-nowrap">{paint}</WhitePaint>}
+      <Ball n={page} className={BALL_SPOT[noteIndex]} />
+      <Cat page={page} className={side === "left" ? "right-0 bottom-0" : "bottom-0 left-0"} />
     </PassportPage>
   );
 }
@@ -173,6 +191,7 @@ function VisaStamp({
           transition={{ type: "spring", stiffness: 400, damping: 18 }}
         >
           <StampArt shape={shape} entry={entry} caption={caption} idPrefix={idPrefix} />
+          {entry.slug === "paris" && <Tulle />}
         </motion.span>
       </Link>
     </motion.div>

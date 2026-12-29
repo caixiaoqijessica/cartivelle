@@ -14,6 +14,7 @@ import {
 import { useLenis } from "lenis/react";
 import type { ContactLink } from "@/components/about/PostcardChecklist";
 import { cn } from "@/lib/utils";
+import { CompetitorPass, EasterEggs, EggStatus } from "./EasterEggs";
 import { InkDefs } from "./PassportParts";
 import { BoardingPassTab, DataPage, InsideCoverPage, PassportCover } from "./PassportFront";
 import { BearerNotePage, ContactPage, CustomsPage, ObservationsPage } from "./PassportInner";
@@ -164,60 +165,65 @@ export function PassportBook({
   const spreadOf = (page: number) => Math.floor(page / 2) + 1;
 
   return (
-    <div
-      ref={rootRef}
-      data-uv={uv ? "on" : "off"}
-      data-torch={uv && torch ? "on" : "off"}
-      className="group/passport relative"
-    >
-      <InkDefs />
+    <EasterEggs>
+      <div
+        ref={rootRef}
+        data-uv={uv ? "on" : "off"}
+        data-torch={uv && torch ? "on" : "off"}
+        className="group/passport relative"
+      >
+        <InkDefs />
 
-      <div className="mx-auto mb-8 flex max-w-[980px] flex-wrap items-end justify-between gap-4 md:mb-4">
-        <div>
-          <p className="label-mono text-accent-deep">Passport control &middot; please have your documents ready</p>
-          <h1 className="heading-display mt-2 text-4xl text-foreground md:text-5xl">About the bearer</h1>
+        <div className="mx-auto mb-8 flex max-w-[980px] flex-wrap items-end justify-between gap-4 md:mb-4">
+          <div>
+            <p className="label-mono text-accent-deep">Passport control &middot; please have your documents ready</p>
+            <h1 className="heading-display mt-2 text-4xl text-foreground md:text-5xl">About the bearer</h1>
+          </div>
+          <div className="flex flex-col items-end gap-1.5">
+            <UvButton on={uv} onToggle={() => setUv((v) => !v)} />
+            <p
+              aria-hidden
+              className={cn(
+                "font-hand pr-3 text-base text-[#7a4dff] transition-opacity duration-500",
+                uv && torch ? "opacity-100" : "opacity-0"
+              )}
+            >
+              now shine it over the pages &darr;
+            </p>
+          </div>
         </div>
-        <div className="flex flex-col items-end gap-1.5">
-          <UvButton on={uv} onToggle={() => setUv((v) => !v)} />
-          <p
-            aria-hidden
-            className={cn(
-              "font-hand pr-3 text-base text-[#7a4dff] transition-opacity duration-500",
-              uv && torch ? "opacity-100" : "opacity-0"
-            )}
-          >
-            now shine it over the pages &darr;
-          </p>
-        </div>
+
+        <DesktopBook
+          pages={pages}
+          renderPage={renderPage}
+          tabs={[
+            { label: "Cover", target: 0 },
+            { label: "Photo page", target: spreadOf(at.data) },
+            { label: "Bearer’s note", target: spreadOf(at.bearer) },
+            { label: `Visas · ${stamps.length}`, target: spreadOf(at.visas) },
+            { label: "Customs & contact", target: spreadOf(at.customs) },
+          ]}
+        />
+
+        <PhoneBook
+          pages={pages}
+          renderPage={renderPage}
+          tabs={[
+            { label: "Cover", target: 0 },
+            { label: "Photo page", target: at.data + 1 },
+            { label: "Note", target: at.bearer + 1 },
+            { label: "Visas", target: at.visas + 1 },
+            { label: "Customs", target: at.customs + 1 },
+            { label: "Contact", target: at.contact + 1 },
+          ]}
+        />
+
+        <EggStatus />
+        <CompetitorPass />
+
+        <UvTorch on={uv && torch} rootRef={rootRef} />
       </div>
-
-      <DesktopBook
-        pages={pages}
-        renderPage={renderPage}
-        tabs={[
-          { label: "Cover", target: 0 },
-          { label: "Photo page", target: spreadOf(at.data) },
-          { label: "Bearer’s note", target: spreadOf(at.bearer) },
-          { label: `Visas · ${stamps.length}`, target: spreadOf(at.visas) },
-          { label: "Customs & contact", target: spreadOf(at.customs) },
-        ]}
-      />
-
-      <PhoneBook
-        pages={pages}
-        renderPage={renderPage}
-        tabs={[
-          { label: "Cover", target: 0 },
-          { label: "Photo page", target: at.data + 1 },
-          { label: "Note", target: at.bearer + 1 },
-          { label: "Visas", target: at.visas + 1 },
-          { label: "Customs", target: at.customs + 1 },
-          { label: "Contact", target: at.contact + 1 },
-        ]}
-      />
-
-      <UvTorch on={uv && torch} rootRef={rootRef} />
-    </div>
+    </EasterEggs>
   );
 }
 

@@ -51,34 +51,31 @@ export function spokenDate(iso: string) {
 export function machineLines(firstVisit: string) {
   const [y, m, d] = firstVisit.split("-");
   const line1 = "P<ELSWANDERER<<JESSICA".padEnd(44, "<");
-  const line2 = `${PASSPORT_NO}<7ELS${y.slice(2)}${m}${d}<<WHEREVERTHELIGHTISGOOD`.padEnd(44, "<").slice(0, 44);
+  const line2 = `${PASSPORT_NO}<7ELS${y.slice(2)}${m}${d}<<SIDETRACKED<BY<A<CAT`.padEnd(44, "<").slice(0, 44);
   return [line1, line2] as const;
 }
 
-/** Endorsements an officer has written on the Observations page. */
+/** Endorsements on the Observations page. All true: these come from Jessica's own answers. */
 export const OBSERVATIONS = [
-  "The holder may stop without warning wherever the light does something unexpected.",
-  "Walks slowly through cities, sketchbook in hand. Please allow extra time at every corner.",
-  "Known to finish paintings in the hotel room before unpacking.",
-  "Excess baggage: postcards. Duty waived.",
-  "A window seat has been requested on every journey. Request granted.",
-  "Not to be separated from the sketchbook under any circumstances.",
+  "Gets sidetracked. Allow extra time for cats, random alleys and grannies who run shops.",
+  "Finishes paintings on the spot, at the live location.",
+  "Always has a sketchbook. Do not separate.",
+  "Always wants the window seat.",
+  "Always needs white paint.",
 ];
 
 /** Small print on the visa stamps. */
 export const STAMP_CAPTIONS = [
   "ADMITTED",
-  "PAINTS DECLARED",
   "SKETCHBOOK OK",
-  "GOOD LIGHT",
-  "WINDOW SEAT",
-  "NO ITINERARY",
+  "SIDETRACKED",
+  "PAINTS DECLARED",
+  "CATS PERMITTED",
   "ENTRY",
-  "BRUSHES CLEARED",
-  "WANDER PERMIT",
-  "TEA BREAK OK",
+  "WHITE PAINT LOW",
+  "ALLEY ACCESS",
   "ARRIVED",
-  "STAY AS LONG",
+  "BRUSHES CLEARED",
 ];
 
 /** Stamp-pad inks. */
@@ -87,17 +84,19 @@ export const STAMP_INKS = ["#2f4a7a", "#a8402f", "#3d6b4f", "#6b4a8a", "#b4552f"
 /** Under UV, each visa page's stretch of the route turns out to be a constellation. */
 export const CONSTELLATIONS = [
   "The Paintbrush",
-  "The Lesser Suitcase",
-  "Ursa Minor Detour",
-  "The Window Seat",
-  "The Lost Umbrella",
-  "The Long Layover",
+  "The Cat",
+  "The Sketchbook",
+  "The Random Alley",
+  "The Empty Tube",
+  "The Granny",
 ];
 
-/** Hidden UV messages, one per visa page. */
-export const VISA_UV_NOTES = [
-  "No stamps were harmed in the making of this page.",
-  "This page smells faintly of airport coffee.",
-  "Collect them all.",
-  "Next stamp: TBC.",
+/** Notes in white paint at the foot of the visa pages. Page 6 has a sun instead. */
+export const VISA_PAINT_NOTES: (string | null)[] = [
+  "still sidetracked",
+  "painted on the spot",
+  null,
+  "sketchbook: yes",
+  "running low on white",
+  null,
 ];

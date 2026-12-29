@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Crest, PassportPage, Seal, UvInk } from "./PassportParts";
+import { Ball, Cat } from "./EasterEggs";
 import {
   COVER,
   ISSUER,
@@ -89,14 +90,14 @@ export function InsideCoverPage({ className, onClose }: { className?: string; on
         <Crest className="w-20 text-accent-deep" />
         <p className="heading-display mt-5 text-[1.2rem] leading-snug text-foreground italic sm:text-[1.3rem]">
           The {MINISTRY} requests and requires, in the name of curiosity, all those whom it may
-          concern to allow the bearer to pass freely without let or hindrance, to stop wherever the
-          light does something unexpected, and to afford her every assistance and a window seat.
+          concern to allow the bearer to pass freely without let or hindrance, to follow any cat into
+          any alley, and to afford her every assistance.
         </p>
         <span aria-hidden className="my-5 h-px w-20 bg-accent/40" />
         <p className="heading-display text-[0.98rem] leading-snug text-muted italic">
           Le Ministère de l&rsquo;Errance et de l&rsquo;Aquarelle prie et requiert toutes les
-          autorités de laisser passer librement la titulaire, de la laisser s&rsquo;arrêter partout
-          où la lumière est belle, et de lui réserver une place côté hublot.
+          autorités de laisser passer librement la titulaire, de la laisser suivre n&rsquo;importe
+          quel chat dans n&rsquo;importe quelle ruelle, et de lui prêter toute assistance.
         </p>
       </div>
       <p className="mt-6 text-center font-mono text-[11px] leading-relaxed tracking-[0.14em] text-muted uppercase">
@@ -222,10 +223,10 @@ export function DataPage({
 
         <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5">
           <Field label="Occupation / Profession" value="Watercolor artist & travel photographer" wide />
-          <Field label="Usually found / Lieu habituel" value="By a window, sketching" wide />
+          <Field label="Usually found / Lieu habituel" value="Down a random alley, sidetracked" wide />
           <Field label="Stamps / Tampons" value={`${cityCount} cities · ${countryCount} countries`} />
           <Field label="Date of issue / Délivrance" value={stampDate(firstVisit)} />
-          <Field label="Valid until / Expiration" value="The paint runs out" />
+          <Field label="Valid until / Expiration" value="The white paint runs out" />
           <Field label="Authority / Autorité" value="Ministry of Wandering" />
         </dl>
 
@@ -246,7 +247,9 @@ export function DataPage({
           </div>
         </div>
 
-        <div className="mt-auto pt-4">
+        <Ball n={1} className="top-[58px] -right-2" />
+        <div className="relative mt-auto pt-4">
+          <Cat page={1} className="bottom-[calc(100%-1.1rem)] left-[26%]" />
           <div className="rounded-[3px] bg-white/60 px-2 py-2">
             <svg viewBox="0 0 440 44" className="block w-full" aria-label="Machine-readable zone">
               {[mrz1, mrz2].map((line, i) => (
@@ -266,7 +269,7 @@ export function DataPage({
             </svg>
           </div>
           <p className="font-hand mt-1 text-right text-sm text-muted">
-            &uarr; for machines. it says &ldquo;wherever the light is good&rdquo;
+            &uarr; for machines. it says &ldquo;sidetracked by a cat&rdquo;
           </p>
         </div>
 
@@ -296,7 +299,7 @@ export function BoardingPassTab({ className }: { className?: string }) {
     >
       <p className="font-mono text-[11px] leading-tight tracking-[0.2em] text-accent-deep">BOARDING PASS</p>
       <p className="mt-0.5 font-mono text-[11px] leading-tight font-medium tracking-[0.12em] text-foreground">HOME &rarr; ELSEWHERE</p>
-      <p className="font-mono text-[11px] leading-tight tracking-[0.16em] text-muted">SEAT 1A · WINDOW</p>
+      <p className="font-mono text-[11px] leading-tight tracking-[0.16em] text-muted">SEAT 1A</p>
     </div>
   );
 }

@@ -99,7 +99,9 @@ site: check whether they're your words.
 | City pages | Hero photo credits | Wikimedia Commons; the licences require the credit line | 🌐 |
 | City pages | Route map tiles | OpenStreetMap contributors, credited on the map | 🌐 |
 | London | UK Open section: final 13–1, semi-final, prize fund, player count | Facts and results from the World Nineball Tour, linked. Scoreboard, balls and table drawing are original | 🌐 |
-| About | Passport of the fictional Republic of Elsewhere: bearer's note, observations, visa notes, UV hidden ink, constellations, the refused Trisolaris visa | Written by Claude as fiction, from your ideas | 🟡 |
+| About | Passport endorsements, bearer's note, white-paint notes, customs form and "sidetracked" lines | From Jessica's own answers, 29 December 2026: cats, alleys, grannies with shops, white paint, sketchbook, window seat, painting on the spot | ✅ |
+| About | Passport easter eggs: the cat trail and alley, the postcard to Eve and pink tulle (a TV show she loves), nine pool balls and the BUCS pass, the sun on page 6 | Jessica's life; drawings and the postcard's message by Claude. To be replaced with her own drawings | 🟡 |
+| About | The rest of the passport: Republic of Elsewhere, constellations, the refused Trisolaris visa | Written by Claude as fiction, from her ideas | 🟡 |
 | About | "Tucked in the back" postcard checklist: Painting your city, Postcard swaps, Travel & art collabs | Written by Claude | 🟡 |
 | About | Contact email, jessica2013jy36@gmail.com. Added to the page after it loads, so simple scrapers don't find it. The placeholder email and the fake Etsy shop link were removed | Yours | ✅ |
 | About | Passport portrait: a sketch of a traveller in a sun hat, until there's a photo of you. The random stand-in photo was removed | Drawn by Claude | ⬜ |

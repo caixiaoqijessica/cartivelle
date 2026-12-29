@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ContactLink } from "@/components/about/PostcardChecklist";
 import { COMMISSIONS_OPEN } from "@/data/commissions";
+import { Ball, EmptyTube, EvePostcard, WhitePaint } from "./EasterEggs";
 import { PassportPage, UvInk } from "./PassportParts";
 import { OBSERVATIONS, OFFICER_BLUE, SERIAL_RED, UV } from "./passport-data";
 
@@ -22,23 +23,20 @@ export function BearerNotePage({ className }: { className?: string }) {
           color, and feeling of a place.
         </p>
         <p>
-          My work sits at the intersection of plein air painting and travel documentary
-          photography. I walk slowly through cities, sketchbook in hand, pausing wherever the light
-          does something unexpected. Back at my desk — or sometimes still in the hotel room — those
-          sketches become finished watercolor postcards.
+          I always have my sketchbook with me, and I finish my paintings on the spot, at the live
+          location. I also get sidetracked a lot. I&rsquo;ll be on my way somewhere and end up
+          talking to a random old granny running a shop, or following a cat to a random alley.
         </p>
         <p>
           This site is my digital atlas: an invitation to wander through the places I&rsquo;ve
           painted and photographed, and perhaps find a corner of the world that speaks to you too.
         </p>
       </div>
-      <p className="font-script mt-auto pt-4 text-right text-4xl text-[#2f4a7a]">Jessica</p>
+      <p className="font-script mt-auto pt-28 text-right md:pt-4 text-4xl text-[#2f4a7a]">Jessica</p>
 
-      <UvInk className="absolute top-0 right-0 max-w-[55%] rotate-[-4deg] text-right" color={UV.pink}>
-        <span className="font-hand text-lg leading-tight">
-          P.S. the best souvenirs aren&rsquo;t things you buy
-        </span>
-      </UvInk>
+      <WhitePaint className="right-0 bottom-16 rotate-[-4deg] text-xl">written in white paint</WhitePaint>
+      <Ball n={2} className="bottom-24 left-0" />
+      <EvePostcard />
     </PassportPage>
   );
 }
@@ -84,11 +82,8 @@ export function ObservationsPage({ className }: { className?: string }) {
         </svg>
       </div>
 
-      <UvInk className="absolute inset-x-0 top-[38%] text-center" color={UV.green}>
-        <span className="font-hand mx-auto block max-w-[80%] rotate-[-6deg] text-xl leading-tight">
-          Real passports glow under UV light too. This one is just showing off.
-        </span>
-      </UvInk>
+      <WhitePaint className="right-2 bottom-[34%] rotate-[-6deg] text-xl">you found the good white</WhitePaint>
+      <Ball n={3} className="bottom-0 left-[38%]" />
     </PassportPage>
   );
 }
@@ -160,13 +155,13 @@ export function CustomsPage({ page, etsy, className }: { page: number; etsy?: Co
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-foreground">
         <Box checked>Art</Box>
         <Box checked>Postcards</Box>
-        <Box checked={false}>Commercial quantities of snacks</Box>
+        <Box checked={false}>White paint</Box>
       </div>
       <p className="mt-3 font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
         Anything else to declare?
       </p>
       <p className="font-hand text-[1.15rem]" style={{ color: OFFICER_BLUE }}>
-        Only a very large amount of paint.
+        White paint. All gone.
       </p>
 
       <Link
@@ -178,9 +173,8 @@ export function CustomsPage({ page, etsy, className }: { page: number; etsy?: Co
         </span>
       </Link>
 
-      <UvInk className="absolute right-0 bottom-2 rotate-[-5deg]" color={UV.cyan}>
-        <span className="font-hand text-lg">Undeclared: one (1) spare sketchbook.</span>
-      </UvInk>
+      <EmptyTube className="absolute right-0 bottom-12 w-28 rotate-[-8deg]" />
+      <WhitePaint className="right-0 bottom-2 rotate-[-5deg] text-base md:right-2 md:text-lg">found a bit more</WhitePaint>
     </PassportPage>
   );
 }
@@ -240,7 +234,7 @@ export function ContactPage({
             <span>From <b className="block text-[12px] font-medium text-foreground">Your inbox</b></span>
             <span>To <b className="block text-[12px] font-medium text-foreground">Jessica</b></span>
             <span>Flight <b className="block text-[12px] font-medium text-foreground">CRT 001</b></span>
-            <span>Seat <b className="block text-[12px] font-medium text-foreground">1A · Window</b></span>
+            <span>Seat <b className="block text-[12px] font-medium text-foreground">1A</b></span>
           </span>
         </span>
         <span className="relative flex w-24 flex-col items-center justify-center gap-2 border-l-2 border-dashed border-[#fbf7ec] bg-accent-deep px-2 text-center text-note transition-colors group-hover:bg-foreground">

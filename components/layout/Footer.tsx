@@ -22,7 +22,8 @@ export function Footer() {
             </span>
             wish you were here
           </p>
-          <p className="label-mono text-center text-chalk-muted md:text-left">
+          {/* The year is built into the page, so it can lag behind the visitor's in January. */}
+          <p suppressHydrationWarning className="label-mono text-center text-chalk-muted md:text-left">
             &copy; {new Date().getFullYear()} Cartivelle &middot; Artwork by Jessica
             &middot; Photo credits on each city page
           </p>

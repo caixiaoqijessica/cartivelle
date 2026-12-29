@@ -77,7 +77,7 @@ export function PassportPage({
   return (
     <section
       className={cn(
-        "relative flex flex-col overflow-hidden rounded-[10px] px-5 pt-4 pb-5 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.45)] sm:px-8 sm:pt-5",
+        "relative flex flex-col overflow-clip rounded-[10px] px-5 pt-4 pb-5 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.45)] sm:px-8 sm:pt-5",
         side === "left" ? "md:rounded-r-none" : "md:rounded-l-none",
         className
       )}
