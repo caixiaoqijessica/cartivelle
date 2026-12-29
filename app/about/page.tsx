@@ -5,7 +5,7 @@ import { getCities } from "@/lib/data";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about the artist behind Cartivelle — watercolor postcards and travel photography from around the world.",
+    "Learn about the artist behind Cartivelle — watercolors and travel photography from around the world.",
   alternates: { canonical: "/about" },
 };
 

@@ -69,9 +69,10 @@ export function CommissionsPage() {
             {COMMISSIONS_OPEN ? "Sizes and prices" : "What I can paint"}
           </h2>
           <p className="mt-3 max-w-xl leading-relaxed text-muted">
-            The papers are drawn to scale, so you can compare them.
+            I paint on real paper and send you the finished painting as a file, ready to share, print
+            or use as a wallpaper. The papers are drawn to scale, so you can compare them.
             {COMMISSIONS_OPEN &&
-              " Prices start here and go up for very detailed places. Postage is extra, and I'll include it in your quote."}
+              " Prices start here and go up for very detailed places."}
           </p>
 
           <ul className="mt-12 grid gap-16 md:grid-cols-3 md:gap-10">

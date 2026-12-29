@@ -55,7 +55,8 @@ Only real content is shown. A place without a journal says "journal coming soon"
 
 ## Shop
 
-- **Products** go in `data/products.ts`. While that list is empty, the shop page shows "Opening March 2027" and the cart button is hidden.
+- **Everything is digital:** nothing is printed or posted. Products are in `data/downloads.ts`, and each goes on sale once it has a price and a link to buy it. An outside service takes the payment and delivers the file.
+- **The old cart** uses `data/products.ts`, which is empty, so the cart button is hidden.
 - **Checkout is closed** by `CHECKOUT_OPEN` in `lib/checkout.ts`. The cart and checkout screens exist, but the form is a mock that takes no payment and saves no order. Don't open it until real payment works.
 
 ## Settings

@@ -9,7 +9,7 @@ import { settleSpring } from "@/lib/motion";
 import { PostcardScene } from "@/components/about/PostcardScene";
 
 /** What the visitor ticks off. Each tick paints one more layer of the picture. */
-const ITEMS = ["Painting your city", "Postcard swaps", "Travel & art collabs"];
+const ITEMS = ["Painting your city", "Swapping travel stories", "Travel & art collabs"];
 
 export interface ContactLink {
   label: string;

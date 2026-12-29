@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 import type { Product } from "@/lib/types";
 import { ProductGrid } from "@/components/shop/ProductGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { PostcardFan } from "@/components/shop/PostcardFan";
-import { isPostcardSetOnSale, postcardSet } from "@/data/postcard-set";
+import { StickerSheet } from "@/components/shop/StickerSheet";
+import { downloads, isOnSale } from "@/data/downloads";
 import { EmailSignup } from "@/components/signup/EmailSignup";
 import { COMMISSIONS_OPEN } from "@/data/commissions";
 import { fadeInUp } from "@/lib/motion";
@@ -14,13 +14,6 @@ import { fadeInUp } from "@/lib/motion";
 interface ShopPageClientProps {
   products: Product[];
 }
-
-/** What comes after the first set. */
-const LATER = [
-  { title: "Printable postcards", note: "Download one, print it at home and post it." },
-  { title: "Greeting cards", note: "Blank inside, for a longer letter." },
-  { title: "Prints", note: "Favourite places, large enough to frame." },
-];
 
 export function ShopPageClient({ products }: ShopPageClientProps) {
   if (products.length > 0) {
@@ -38,35 +31,23 @@ export function ShopPageClient({ products }: ShopPageClientProps) {
     );
   }
 
-  const onSale = isPostcardSetOnSale(postcardSet);
-
   return (
     <div className="pt-16">
       <section className="overflow-x-clip pt-20 pb-20 md:pt-32 md:pb-28">
         <div className="container-narrow grid items-center gap-14 md:grid-cols-2 md:gap-20">
           <motion.div {...fadeInUp} className="pt-8 md:order-2 md:pt-0">
-            <PostcardFan images={postcardSet.images} />
+            <StickerSheet />
           </motion.div>
 
           <div>
             <h1 className="heading-display text-5xl text-foreground md:text-6xl">
-              Five postcards from the atlas
+              Paintings to download
             </h1>
             <p className="mt-6 max-w-md leading-relaxed text-muted">
-              The first set from the shop: five watercolours of places in this atlas, printed as
-              A6 cards you can post or keep.
+              Stickers, notebooks and full-size paintings from the places in this atlas. They&rsquo;re
+              all files, so they arrive straight away and there&rsquo;s nothing to post.
             </p>
-            {onSale ? (
-              <div className="mt-8 flex flex-wrap items-center gap-6">
-                <p className="heading-display text-4xl text-foreground">{postcardSet.price}</p>
-                <a
-                  href={postcardSet.buyUrl}
-                  className="rounded-full bg-accent-deep px-7 py-3 text-note transition-colors hover:bg-foreground"
-                >
-                  Buy the set
-                </a>
-              </div>
-            ) : (
+            {!downloads.some(isOnSale) && (
               <p className="font-hand mt-8 text-3xl text-accent-deep">On sale in March 2027</p>
             )}
           </div>
@@ -75,6 +56,31 @@ export function ShopPageClient({ products }: ShopPageClientProps) {
 
       <section className="border-t border-border bg-kraft/40 py-16 md:py-20">
         <div className="container-narrow grid gap-14 md:grid-cols-2 md:gap-20">
+          <div>
+            <h2 className="heading-display text-3xl text-foreground md:text-4xl">
+              {downloads.some(isOnSale) ? "In the shop" : "What I'm making"}
+            </h2>
+            <ul className="mt-4">
+              {downloads.map((item) => (
+                <li key={item.title} className="border-b border-accent/25 py-4 last:border-0">
+                  <h3 className="font-hand text-xl text-accent-deep">{item.title}</h3>
+                  <p className="leading-relaxed text-muted">{item.note}</p>
+                  {isOnSale(item) && (
+                    <p className="mt-3 flex flex-wrap items-center gap-4">
+                      <span className="font-medium text-foreground">{item.price}</span>
+                      <a
+                        href={item.buyUrl}
+                        className="inline-flex min-h-11 items-center rounded-full bg-accent-deep px-6 text-sm text-note transition-colors hover:bg-foreground"
+                      >
+                        Get the files
+                      </a>
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div>
             <h2 className="heading-display text-3xl text-foreground md:text-4xl">
               Have a place painted
@@ -91,19 +97,6 @@ export function ShopPageClient({ products }: ShopPageClientProps) {
             </Link>
           </div>
 
-          <div>
-            <h2 className="heading-display text-3xl text-foreground md:text-4xl">
-              Later in the shop
-            </h2>
-            <dl className="mt-4">
-              {LATER.map((item) => (
-                <div key={item.title} className="border-b border-accent/25 py-3 last:border-0">
-                  <dt className="font-hand text-xl text-accent-deep">{item.title}</dt>
-                  <dd className="text-sm leading-relaxed text-muted">{item.note}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
         </div>
       </section>
 

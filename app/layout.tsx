@@ -59,11 +59,11 @@ export const metadata: Metadata = {
     template: "%s | Cartivelle",
   },
   description:
-    "A digital atlas of travels through watercolor postcards and travel photography — and a shop of travel-ready painting essentials.",
+    "A digital atlas of travels through watercolors and travel photography, with paintings, stickers and notebooks to download.",
   openGraph: {
     title: "Cartivelle — Travel Art Portfolio",
     description:
-      "A digital atlas of travels through watercolor postcards, travel photography, and curated art supplies.",
+      "A digital atlas of travels through watercolors and travel photography.",
     type: "website",
     siteName: SITE_NAME,
   },

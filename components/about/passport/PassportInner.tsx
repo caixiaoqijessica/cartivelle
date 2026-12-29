@@ -123,12 +123,12 @@ export function CustomsPage({ page, etsy, className }: { page: number; etsy?: Co
   return (
     <PassportPage side="left" title="Customs declaration · Déclaration en douane" page={page} watermark="suitcase" className={className}>
       <p className="text-[14px] leading-relaxed text-muted">
-        Cartivelle is my watercolor postcard brand: hand-painted originals and limited print runs
-        inspired by cities around the world.
+        Cartivelle is where I turn my watercolors into things you can download, inspired by cities
+        around the world.
       </p>
       <div className="mt-3">
         <FormRow n={1} label="Goods carried">
-          Watercolor postcards, small enough to send to someone you love.
+          Watercolors, stickers and notebook pages. All of them files.
         </FormRow>
         <FormRow n={2} label="Materials">
           300gsm cold-press paper, professional watercolor pigments.
@@ -146,7 +146,7 @@ export function CustomsPage({ page, etsy, className }: { page: number; etsy?: Co
               .
             </>
           ) : (
-            "March 2027: a set of five postcards in the shop."
+            "March 2027, in the shop. Nothing to post."
           )}{" "}
           {COMMISSIONS_OPEN ? "Commissions by request." : "Commissions from March 2027."}
         </FormRow>
@@ -154,7 +154,7 @@ export function CustomsPage({ page, etsy, className }: { page: number; etsy?: Co
 
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-foreground">
         <Box checked>Art</Box>
-        <Box checked>Postcards</Box>
+        <Box checked>Stickers</Box>
         <Box checked={false}>White paint</Box>
       </div>
       <p className="mt-3 font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
@@ -196,7 +196,7 @@ export function ContactPage({
   return (
     <PassportPage side="right" title="Emergency contact · Personne à prévenir" page={page} watermark="plane" className={className}>
       <p className="font-hand text-[1.25rem] leading-snug" style={{ color: OFFICER_BLUE }}>
-        In case of emergency, a postcard swap, or a city that needs painting, please contact:
+        In case of emergency, or a city that needs painting, please contact:
       </p>
 
       <dl className="mt-3 space-y-2">

@@ -5,7 +5,7 @@ import { ShopPageClient } from "@/components/shop/ShopPageClient";
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "A set of five watercolour postcards from the Cartivelle travel journal, on sale in March 2027.",
+    "Watercolour stickers, notebook templates and full-size paintings to download, on sale in March 2027.",
   alternates: { canonical: "/shop" },
 };
 

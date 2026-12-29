@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 export default function Image() {
   return renderPostcard({
-    kicker: "TRAVEL ART · JOURNALS · POSTCARDS",
+    kicker: "TRAVEL ART · JOURNALS · DOWNLOADS",
     title: "Cartivelle",
     subtitle: "A digital atlas of travels in watercolour",
     footer: new URL(SITE_URL).host.toUpperCase(),

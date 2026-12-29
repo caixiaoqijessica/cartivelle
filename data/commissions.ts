@@ -24,7 +24,7 @@ export const commissionPackages: CommissionPackage[] = [
   {
     kind: "postcard",
     title: "A postcard of your trip",
-    note: "Send me a photo you took and I'll paint it as a postcard, to keep or to post.",
+    note: "Send me a photo you took and I'll paint it, postcard-sized.",
     prices: [{ size: "A6", from: "S$65" }],
     ask: "Ask about a postcard",
   },
@@ -51,5 +51,5 @@ export const commissionSteps = [
   { title: "Tell me about the place", note: "Send photos, the size you'd like and when you need it." },
   { title: "Agree the price and date", note: "I'll reply with both. There's nothing to pay before that." },
   { title: "See a pencil sketch", note: "Ask for changes at this stage, before any paint goes on." },
-  { title: "Get your painting", note: "I'll post the original to you once it's dry." },
+  { title: "Get your painting", note: "I'll email you a large, high-quality file of it. The paper original stays with me." },
 ];

@@ -110,7 +110,7 @@ site: check whether they're your words.
 | About and Shop | Commission note ("a place you'd like painted?") and the pre-filled commission email: subject and questions | Written by Claude | 🟡 |
 | About | Passport "Available from": "March 2027: a set of five postcards in the shop. Commissions from March 2027." | Written by Claude, from your plan | 🟡 |
 | Commissions | Page text, the paper drawings, "How it works" and the interest form questions | Written and drawn by Claude. Prices and promises approved by Jessica | 🟡 |
-| Shop | "Five postcards from the atlas" page: the first set, the drawn postcard and its message, commissions, and what comes later | Written and drawn by Claude, from your plan | 🟡 |
+| Shop | "Paintings to download" page: the four kinds of download, commissions, and the sticker sheet sketches | Written and drawn by Claude, from your ideas. Replace the sketches with your own watercolour stickers | 🟡 |
 | Shop | Products for sale | None yet. The two placeholder products and their random photos were removed | — |
 
 ## Keeping this up to date
